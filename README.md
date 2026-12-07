@@ -299,14 +299,6 @@ Contributions are what make open source great — pull requests are welcome!
 
 ---
 
-## 👨‍💻 Author
-
-### Somnath Das
-
-[![GitHub](https://img.shields.io/badge/GitHub-iamsomnathdas-181717?logo=github)](https://github.com/iamsomnathdas)
-
----
-
 ## ⭐ Support
 
 If this project helped you, consider:
