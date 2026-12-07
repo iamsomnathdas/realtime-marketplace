@@ -5,7 +5,26 @@ import { PlusIcon, PhotoIcon, XMarkIcon } from "@heroicons/react/24/outline";
 
 import { createItem, getCategories } from "../api/items";
 
-import "../styles/create-item.css";
+import {
+  CreateItemPage,
+  CreateItemHeader,
+  PageLabel,
+  CreateItemForm,
+  FormCard,
+  FormCardHeader,
+  FormGroup,
+  FormGrid,
+  PriceInput,
+  ImageUpload,
+  ImagePreview,
+  RemoveImage,
+  ErrorMessage,
+  SuccessMessage,
+  CreateItemActions,
+  CancelButton,
+  CreateButton,
+} from "./CreateItem.styled";
+
 
 const CreateItem = () => {
   const navigate = useNavigate();
@@ -202,42 +221,42 @@ const CreateItem = () => {
   };
 
   return (
-    <div className="create-item-page">
+    <CreateItemPage>
       {/* Header */}
 
-      <div className="create-item-header">
+      <CreateItemHeader>
         <div>
-          <div className="page-label">SELL</div>
+          <PageLabel>SELL</PageLabel>
 
           <h1>Create a new item</h1>
 
           <p>Add your product details and publish it to the marketplace.</p>
         </div>
-      </div>
+      </CreateItemHeader>
 
       {/* Error */}
 
-      {error && <div className="form-message error-message">{error}</div>}
+      {error && <ErrorMessage>{error}</ErrorMessage>}
 
       {/* Success */}
 
-      {success && <div className="form-message success-message">{success}</div>}
+      {success && <SuccessMessage>{success}</SuccessMessage>}
 
-      <form className="create-item-form" onSubmit={handleSubmit}>
+      <CreateItemForm onSubmit={handleSubmit}>
         {/* -------------------------
                     Basic Information
                 ------------------------- */}
 
-        <section className="form-card">
-          <div className="form-card-header">
+        <FormCard>
+          <FormCardHeader>
             <h2>Item information</h2>
 
             <p>Tell buyers what you are selling.</p>
-          </div>
+          </FormCardHeader>
 
           {/* Name */}
 
-          <div className="form-group">
+          <FormGroup>
             <label htmlFor="name">Item name</label>
 
             <input
@@ -250,11 +269,11 @@ const CreateItem = () => {
               maxLength={255}
               required
             />
-          </div>
+          </FormGroup>
 
           {/* Description */}
 
-          <div className="form-group">
+          <FormGroup>
             <label htmlFor="description">Description</label>
 
             <textarea
@@ -265,27 +284,27 @@ const CreateItem = () => {
               placeholder="Describe the condition, features, age, and other useful details..."
               rows={6}
             />
-          </div>
-        </section>
+          </FormGroup>
+        </FormCard>
 
         {/* -------------------------
                     Pricing / Category
                 ------------------------- */}
 
-        <section className="form-card">
-          <div className="form-card-header">
+        <FormCard>
+          <FormCardHeader>
             <h2>Pricing & category</h2>
 
             <p>Help buyers understand your listing.</p>
-          </div>
+          </FormCardHeader>
 
-          <div className="form-grid">
+          <FormGrid>
             {/* Price */}
 
-            <div className="form-group">
+            <FormGroup>
               <label htmlFor="price">Price</label>
 
-              <div className="price-input">
+              <PriceInput>
                 <span>₹</span>
 
                 <input
@@ -299,12 +318,12 @@ const CreateItem = () => {
                   placeholder="0"
                   required
                 />
-              </div>
-            </div>
+              </PriceInput>
+            </FormGroup>
 
             {/* Category */}
 
-            <div className="form-group">
+            <FormGroup>
               <label htmlFor="category">Category</label>
 
               <select
@@ -327,23 +346,23 @@ const CreateItem = () => {
                   </option>
                 ))}
               </select>
-            </div>
-          </div>
-        </section>
+            </FormGroup>
+          </FormGrid>
+        </FormCard>
 
         {/* -------------------------
                     Product Image
                 ------------------------- */}
 
-        <section className="form-card">
-          <div className="form-card-header">
+        <FormCard>
+          <FormCardHeader>
             <h2>Product image</h2>
 
             <p>Add a clear image so buyers can see your item.</p>
-          </div>
+          </FormCardHeader>
 
           {!preview ? (
-            <label htmlFor="image" className="image-upload">
+            <ImageUpload htmlFor="image">
               <PhotoIcon />
 
               <strong>Upload product image</strong>
@@ -358,44 +377,36 @@ const CreateItem = () => {
                 onChange={handleImageChange}
                 hidden
               />
-            </label>
+            </ImageUpload>
           ) : (
-            <div className="image-preview">
+            <ImagePreview>
               <img src={preview} alt="Product preview" />
 
-              <button
-                type="button"
-                className="remove-image"
-                onClick={removeImage}
-              >
+              <RemoveImage type="button" onClick={removeImage}>
                 <XMarkIcon />
                 Remove image
-              </button>
-            </div>
+              </RemoveImage>
+            </ImagePreview>
           )}
-        </section>
+        </FormCard>
 
         {/* -------------------------
                     Actions
                 ------------------------- */}
 
-        <div className="create-item-actions">
-          <button
-            type="button"
-            className="cancel-button"
-            onClick={() => navigate("/dashboard/items")}
-          >
+        <CreateItemActions>
+          <CancelButton type="button" onClick={() => navigate("/dashboard/items")}>
             Cancel
-          </button>
+          </CancelButton>
 
-          <button type="submit" className="create-button" disabled={loading}>
+          <CreateButton type="submit" disabled={loading}>
             <PlusIcon />
 
             <span>{loading ? "Posting..." : "Post Item"}</span>
-          </button>
-        </div>
-      </form>
-    </div>
+          </CreateButton>
+        </CreateItemActions>
+      </CreateItemForm>
+    </CreateItemPage>
   );
 };
 

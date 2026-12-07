@@ -9,7 +9,25 @@ import { getItems, getCategories } from "../api/items";
 import ItemCard from "../components/ItemCard";
 import Loading from "../components/Loading";
 
-import "../styles/search.css";
+import {
+    SearchPage,
+    SearchState,
+    SearchHeader,
+    SearchEyebrow,
+    SearchControls,
+    SearchInputWrapper,
+    SearchClear,
+    FilterBar,
+    FilterTitle,
+    FilterField,
+    ClearFilters,
+    ResultsHeader,
+    SearchResults,
+    SearchEmpty,
+    SearchEmptyIcon,
+    ClearEmptyButton,
+} from "./Search.styled";
+
 
 const Search = () => {
 
@@ -261,7 +279,7 @@ const Search = () => {
     if (error) {
 
         return (
-            <div className="search-state">
+            <SearchState>
 
                 <h2>
                     Something went wrong
@@ -271,25 +289,25 @@ const Search = () => {
                     {error}
                 </p>
 
-            </div>
+            </SearchState>
         );
 
     }
 
     return (
-        <div className="search-page">
+        <SearchPage>
 
             {/* --------------------------------
                 Header
             -------------------------------- */}
 
-            <section className="search-header">
+            <SearchHeader>
 
                 <div>
 
-                    <span className="search-eyebrow">
+                    <SearchEyebrow>
                         MARKETPLACE
-                    </span>
+                    </SearchEyebrow>
 
                     <h1>
                         Browse items
@@ -302,16 +320,16 @@ const Search = () => {
 
                 </div>
 
-            </section>
+            </SearchHeader>
 
 
             {/* --------------------------------
                 Search bar
             -------------------------------- */}
 
-            <section className="search-controls">
+            <SearchControls>
 
-                <div className="search-input-wrapper">
+                <SearchInputWrapper>
 
                     <MagnifyingGlassIcon />
 
@@ -325,29 +343,28 @@ const Search = () => {
                     />
 
                     {search && (
-                        <button
+                        <SearchClear
                             type="button"
-                            className="search-clear"
                             onClick={() =>
                                 setSearch("")
                             }
                         >
                             <XMarkIcon />
-                        </button>
+                        </SearchClear>
                     )}
 
-                </div>
+                </SearchInputWrapper>
 
-            </section>
+            </SearchControls>
 
 
             {/* --------------------------------
                 Filters
             -------------------------------- */}
 
-            <section className="filter-bar">
+            <FilterBar>
 
-                <div className="filter-title">
+                <FilterTitle>
 
                     <FunnelIcon />
 
@@ -355,12 +372,12 @@ const Search = () => {
                         Filters
                     </span>
 
-                </div>
+                </FilterTitle>
 
 
                 {/* Category */}
 
-                <div className="filter-field">
+                <FilterField>
 
                     <label htmlFor="category">
                         Category
@@ -391,12 +408,12 @@ const Search = () => {
 
                     </select>
 
-                </div>
+                </FilterField>
 
 
                 {/* Minimum price */}
 
-                <div className="filter-field">
+                <FilterField>
 
                     <label htmlFor="min-price">
                         Min price
@@ -413,12 +430,12 @@ const Search = () => {
                         }
                     />
 
-                </div>
+                </FilterField>
 
 
                 {/* Maximum price */}
 
-                <div className="filter-field">
+                <FilterField>
 
                     <label htmlFor="max-price">
                         Max price
@@ -435,12 +452,12 @@ const Search = () => {
                         }
                     />
 
-                </div>
+                </FilterField>
 
 
                 {/* Sort */}
 
-                <div className="filter-field">
+                <FilterField>
 
                     <label htmlFor="sort">
                         Sort by
@@ -472,28 +489,27 @@ const Search = () => {
 
                     </select>
 
-                </div>
+                </FilterField>
 
 
                 {hasFilters && (
-                    <button
+                    <ClearFilters
                         type="button"
-                        className="clear-filters"
                         onClick={clearFilters}
                     >
                         <XMarkIcon />
                         Clear
-                    </button>
+                    </ClearFilters>
                 )}
 
-            </section>
+            </FilterBar>
 
 
             {/* --------------------------------
                 Results header
             -------------------------------- */}
 
-            <div className="results-header">
+            <ResultsHeader>
 
                 <div>
 
@@ -510,7 +526,7 @@ const Search = () => {
 
                 </div>
 
-            </div>
+            </ResultsHeader>
 
 
             {/* --------------------------------
@@ -519,7 +535,7 @@ const Search = () => {
 
             {filteredItems.length > 0 ? (
 
-                <div className="search-results">
+                <SearchResults>
 
                     {filteredItems.map(
                         (item) => (
@@ -530,15 +546,15 @@ const Search = () => {
                         )
                     )}
 
-                </div>
+                </SearchResults>
 
             ) : (
 
-                <div className="search-empty">
+                <SearchEmpty>
 
-                    <div className="search-empty-icon">
+                    <SearchEmptyIcon>
                         <MagnifyingGlassIcon />
-                    </div>
+                    </SearchEmptyIcon>
 
                     <h2>
                         No items found
@@ -550,20 +566,19 @@ const Search = () => {
                     </p>
 
                     {hasFilters && (
-                        <button
+                        <ClearEmptyButton
                             type="button"
                             onClick={clearFilters}
-                            className="clear-empty-button"
                         >
                             Clear filters
-                        </button>
+                        </ClearEmptyButton>
                     )}
 
-                </div>
+                </SearchEmpty>
 
             )}
 
-        </div>
+        </SearchPage>
     );
 };
 

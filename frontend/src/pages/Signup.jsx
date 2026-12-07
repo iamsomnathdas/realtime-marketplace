@@ -8,7 +8,25 @@ import {
 } from "@heroicons/react/24/outline";
 
 import useAuth from "../hooks/useAuth";
-import "../styles/auth.css";
+
+import {
+    AuthPage,
+    AuthContainer,
+    AuthInfo,
+    AuthInfoBadge,
+    AuthBenefits,
+    AuthBenefit,
+    AuthBenefitIcon,
+    AuthCard,
+    AuthCardHeader,
+    AuthError,
+    AuthForm,
+    AuthField,
+    AuthInputWrapper,
+    AuthInputIcon,
+    AuthSubmit,
+    AuthFooter,
+} from "./Auth.styled";
 
 const Signup = () => {
     const navigate = useNavigate();
@@ -93,18 +111,18 @@ const Signup = () => {
     };
 
     return (
-        <div className="auth-page">
+        <AuthPage>
 
-            <div className="auth-container">
+            <AuthContainer>
 
                 {/* Left Side */}
 
-                <div className="auth-info">
+                <AuthInfo>
 
-                    <div className="auth-info-badge">
+                    <AuthInfoBadge>
                         <UserPlusIcon />
                         Join the marketplace
-                    </div>
+                    </AuthInfoBadge>
 
                     <h1>
                         Start buying,
@@ -117,12 +135,12 @@ const Signup = () => {
                         products from local sellers.
                     </p>
 
-                    <div className="auth-benefits">
+                    <AuthBenefits>
 
-                        <div className="auth-benefit">
-                            <div className="auth-benefit-icon">
+                        <AuthBenefit>
+                            <AuthBenefitIcon>
                                 <UserIcon />
-                            </div>
+                            </AuthBenefitIcon>
 
                             <div>
                                 <strong>Personal profile</strong>
@@ -130,12 +148,12 @@ const Signup = () => {
                                     Manage your marketplace activity.
                                 </span>
                             </div>
-                        </div>
+                        </AuthBenefit>
 
-                        <div className="auth-benefit">
-                            <div className="auth-benefit-icon">
+                        <AuthBenefit>
+                            <AuthBenefitIcon>
                                 <EnvelopeIcon />
-                            </div>
+                            </AuthBenefitIcon>
 
                             <div>
                                 <strong>Real-time conversations</strong>
@@ -143,12 +161,12 @@ const Signup = () => {
                                     Connect directly with buyers and sellers.
                                 </span>
                             </div>
-                        </div>
+                        </AuthBenefit>
 
-                        <div className="auth-benefit">
-                            <div className="auth-benefit-icon">
+                        <AuthBenefit>
+                            <AuthBenefitIcon>
                                 <LockClosedIcon />
-                            </div>
+                            </AuthBenefitIcon>
 
                             <div>
                                 <strong>Secure account</strong>
@@ -156,17 +174,17 @@ const Signup = () => {
                                     Your account is protected by authentication.
                                 </span>
                             </div>
-                        </div>
+                        </AuthBenefit>
 
-                    </div>
+                    </AuthBenefits>
 
-                </div>
+                </AuthInfo>
 
                 {/* Signup Card */}
 
-                <div className="auth-card">
+                <AuthCard>
 
-                    <div className="auth-card-header">
+                    <AuthCardHeader>
 
                         <h2>
                             Create account
@@ -176,30 +194,29 @@ const Signup = () => {
                             Join our marketplace today.
                         </p>
 
-                    </div>
+                    </AuthCardHeader>
 
                     {error && (
-                        <div className="auth-error">
+                        <AuthError>
                             {error}
-                        </div>
+                        </AuthError>
                     )}
 
-                    <form
+                    <AuthForm
                         onSubmit={handleSubmit}
-                        className="auth-form"
                     >
 
                         {/* Username */}
 
-                        <div className="auth-field">
+                        <AuthField>
 
                             <label htmlFor="username">
                                 Username
                             </label>
 
-                            <div className="auth-input-wrapper">
+                            <AuthInputWrapper>
 
-                                <UserIcon className="auth-input-icon" />
+                                <AuthInputIcon as={UserIcon} />
 
                                 <input
                                     id="username"
@@ -212,21 +229,21 @@ const Signup = () => {
                                     required
                                 />
 
-                            </div>
+                            </AuthInputWrapper>
 
-                        </div>
+                        </AuthField>
 
                         {/* Email */}
 
-                        <div className="auth-field">
+                        <AuthField>
 
                             <label htmlFor="email">
                                 Email address
                             </label>
 
-                            <div className="auth-input-wrapper">
+                            <AuthInputWrapper>
 
-                                <EnvelopeIcon className="auth-input-icon" />
+                                <AuthInputIcon as={EnvelopeIcon} />
 
                                 <input
                                     id="email"
@@ -239,21 +256,21 @@ const Signup = () => {
                                     required
                                 />
 
-                            </div>
+                            </AuthInputWrapper>
 
-                        </div>
+                        </AuthField>
 
                         {/* Password */}
 
-                        <div className="auth-field">
+                        <AuthField>
 
                             <label htmlFor="password">
                                 Password
                             </label>
 
-                            <div className="auth-input-wrapper">
+                            <AuthInputWrapper>
 
-                                <LockClosedIcon className="auth-input-icon" />
+                                <AuthInputIcon as={LockClosedIcon} />
 
                                 <input
                                     id="password"
@@ -266,21 +283,21 @@ const Signup = () => {
                                     required
                                 />
 
-                            </div>
+                            </AuthInputWrapper>
 
-                        </div>
+                        </AuthField>
 
                         {/* Confirm Password */}
 
-                        <div className="auth-field">
+                        <AuthField>
 
                             <label htmlFor="password2">
                                 Confirm password
                             </label>
 
-                            <div className="auth-input-wrapper">
+                            <AuthInputWrapper>
 
-                                <LockClosedIcon className="auth-input-icon" />
+                                <AuthInputIcon as={LockClosedIcon} />
 
                                 <input
                                     id="password2"
@@ -293,13 +310,12 @@ const Signup = () => {
                                     required
                                 />
 
-                            </div>
+                            </AuthInputWrapper>
 
-                        </div>
+                        </AuthField>
 
-                        <button
+                        <AuthSubmit
                             type="submit"
-                            className="auth-submit"
                             disabled={loading}
                         >
                             {loading ? (
@@ -310,11 +326,11 @@ const Signup = () => {
                                     Create account
                                 </>
                             )}
-                        </button>
+                        </AuthSubmit>
 
-                    </form>
+                    </AuthForm>
 
-                    <div className="auth-footer">
+                    <AuthFooter>
 
                         <span>
                             Already have an account?
@@ -324,13 +340,13 @@ const Signup = () => {
                             Sign in
                         </Link>
 
-                    </div>
+                    </AuthFooter>
 
-                </div>
+                </AuthCard>
 
-            </div>
+            </AuthContainer>
 
-        </div>
+        </AuthPage>
     );
 };
 

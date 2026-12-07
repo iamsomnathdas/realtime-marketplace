@@ -1,12 +1,49 @@
 from django.shortcuts import get_object_or_404
 
 from rest_framework import status
-from rest_framework.permissions import IsAuthenticatedOrReadOnly
+from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import Category, Item
+from .models import Category, Item, Watchlist
 from .serializers import CategorySerializer, ItemSerializer
+
+
+class WatchlistListView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        """
+        GET /api/items/watchlist/
+        List the items the current user is watching.
+        """
+        entries = Watchlist.objects.filter(user=request.user).select_related("item")
+        items = [entry.item for entry in entries]
+        serializer = ItemSerializer(items, many=True, context={"request": request})
+
+        return Response(serializer.data)
+
+
+class WatchlistToggleView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request, pk):
+        """
+        POST /api/items/<pk>/watchlist/
+        Toggle the watch status of an item for the current user.
+        """
+        item = get_object_or_404(Item, pk=pk)
+
+        entry, created = Watchlist.objects.get_or_create(
+            user=request.user,
+            item=item,
+        )
+
+        if not created:
+            entry.delete()
+            return Response({"watching": False})
+
+        return Response({"watching": True}, status=status.HTTP_201_CREATED)
 
 
 class CategoryListView(APIView):

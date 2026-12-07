@@ -4,8 +4,21 @@ import {
 
 import { Link } from "react-router-dom";
 
-import "../styles/cards.css";
-
+import {
+    ItemCardRoot,
+    ItemCardImageLink,
+    ItemCardImage,
+    ItemCardPlaceholder,
+    ItemCardStatus,
+    ItemCardStatusSold,
+    ItemCardBody,
+    ItemCardCategory,
+    ItemCardTitle,
+    ItemCardDescription,
+    ItemCardFooter,
+    ItemCardPrice,
+    ItemCardWatchers,
+} from "./ItemCard.styled";
 
 const getImageUrl = (rawImage) => {
     if (!rawImage) return null;
@@ -32,15 +45,14 @@ const ItemCard = ({ item }) => {
     const image = getImageUrl(rawImage);
 
     return (
-        <article className="item-card">
+        <ItemCardRoot>
 
             {/* Image */}
-            <Link
+            <ItemCardImageLink
                 to={`/items/${item.id}`}
-                className="item-card-image-link"
             >
 
-                <div className="item-card-image">
+                <ItemCardImage>
 
                     {image ? (
                         <img
@@ -51,36 +63,42 @@ const ItemCard = ({ item }) => {
                             }}
                         />
                     ) : (
-                        <div className="item-card-placeholder">
+                        <ItemCardPlaceholder>
                             <ShoppingBagIcon />
-                        </div>
+                        </ItemCardPlaceholder>
                     )}
 
                     {!item.is_sold && (
-                        <span className="item-card-status">
+                        <ItemCardStatus>
                             Available
-                        </span>
+                        </ItemCardStatus>
                     )}
 
                     {item.is_sold && (
-                        <span className="item-card-status sold">
+                        <ItemCardStatusSold>
                             Sold
-                        </span>
+                        </ItemCardStatusSold>
                     )}
 
-                </div>
+                    {Number(item.watcher_count) > 0 && (
+                        <ItemCardWatchers>
+                            👁 {item.watcher_count}
+                        </ItemCardWatchers>
+                    )}
 
-            </Link>
+                </ItemCardImage>
+
+            </ItemCardImageLink>
 
 
             {/* Item information */}
-            <div className="item-card-body">
+            <ItemCardBody>
 
                 {/* Category */}
                 {item.category_name && (
-                    <div className="item-card-category">
+                    <ItemCardCategory>
                         {item.category_name}
-                    </div>
+                    </ItemCardCategory>
                 )}
 
 
@@ -89,36 +107,36 @@ const ItemCard = ({ item }) => {
                     to={`/items/${item.id}`}
                 >
 
-                    <h3 className="item-card-title">
+                    <ItemCardTitle>
                         {item.name || "Untitled Item"}
-                    </h3>
+                    </ItemCardTitle>
 
                 </Link>
 
 
                 {/* Description */}
                 {item.description && (
-                    <p className="item-card-description">
+                    <ItemCardDescription>
                         {item.description}
-                    </p>
+                    </ItemCardDescription>
                 )}
 
 
                 {/* Footer */}
-                <div className="item-card-footer">
+                <ItemCardFooter>
 
-                    <span className="item-card-price">
+                    <ItemCardPrice>
                         ₹
                         {Number(
                             item.price || 0
                         ).toLocaleString("en-IN")}
-                    </span>
+                    </ItemCardPrice>
 
-                </div>
+                </ItemCardFooter>
 
-            </div>
+            </ItemCardBody>
 
-        </article>
+        </ItemCardRoot>
     );
 };
 

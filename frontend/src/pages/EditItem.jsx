@@ -14,7 +14,31 @@ import {
     getCategories,
 } from "../api/items";
 
-import "../styles/edit-item.css";
+import {
+    EditItemPage,
+    EditItemHeader,
+    EditBackButton,
+    EditItemLabel,
+    EditItemForm,
+    EditFormCard,
+    EditCardHeader,
+    EditFormGroup,
+    EditFormGrid,
+    EditPriceInput,
+    EditImagePreview,
+    EditCurrentImage,
+    ReplaceImageButton,
+    EditRemoveImage,
+    EditImageUpload,
+    EditMessageError,
+    EditMessageSuccess,
+    EditItemActions,
+    EditCancelButton,
+    SaveItemButton,
+    EditItemState,
+    EditItemSpinner,
+} from "./EditItem.styled";
+
 
 
 const EditItem = () => {
@@ -517,15 +541,15 @@ const EditItem = () => {
     if (loading) {
 
         return (
-            <div className="edit-item-state">
+            <EditItemState>
 
-                <div className="edit-item-spinner" />
+                <EditItemSpinner />
 
                 <p>
                     Loading item...
                 </p>
 
-            </div>
+            </EditItemState>
         );
 
     }
@@ -536,17 +560,16 @@ const EditItem = () => {
     // =======================================
 
     return (
-        <div className="edit-item-page">
+        <EditItemPage>
 
             {/* =================================
                 HEADER
             ================================= */}
 
-            <div className="edit-item-header">
+            <EditItemHeader>
 
-                <button
+                <EditBackButton
                     type="button"
-                    className="edit-back-button"
                     onClick={() =>
                         navigate(`/items/${id}`)
                     }
@@ -556,12 +579,12 @@ const EditItem = () => {
 
                     Back to item
 
-                </button>
+                </EditBackButton>
 
 
-                <div className="edit-item-label">
+                <EditItemLabel>
                     EDIT LISTING
-                </div>
+                </EditItemLabel>
 
 
                 <h1>
@@ -574,7 +597,7 @@ const EditItem = () => {
                     marketplace listing.
                 </p>
 
-            </div>
+            </EditItemHeader>
 
 
             {/* =================================
@@ -583,9 +606,9 @@ const EditItem = () => {
 
             {error && (
 
-                <div className="edit-message edit-error">
+                <EditMessageError>
                     {error}
-                </div>
+                </EditMessageError>
 
             )}
 
@@ -596,9 +619,9 @@ const EditItem = () => {
 
             {success && (
 
-                <div className="edit-message edit-success">
+                <EditMessageSuccess>
                     {success}
-                </div>
+                </EditMessageSuccess>
 
             )}
 
@@ -607,8 +630,7 @@ const EditItem = () => {
                 FORM
             ================================= */}
 
-            <form
-                className="edit-item-form"
+            <EditItemForm
                 onSubmit={handleSubmit}
             >
 
@@ -617,9 +639,9 @@ const EditItem = () => {
                     ITEM INFORMATION
                 ================================= */}
 
-                <section className="edit-form-card">
+                <EditFormCard>
 
-                    <div className="edit-card-header">
+                    <EditCardHeader>
 
                         <h2>
                             Item information
@@ -630,12 +652,12 @@ const EditItem = () => {
                             of your listing.
                         </p>
 
-                    </div>
+                    </EditCardHeader>
 
 
                     {/* Name */}
 
-                    <div className="edit-form-group">
+                    <EditFormGroup>
 
                         <label htmlFor="name">
                             Item name
@@ -653,12 +675,12 @@ const EditItem = () => {
                             required
                         />
 
-                    </div>
+                    </EditFormGroup>
 
 
                     {/* Description */}
 
-                    <div className="edit-form-group">
+                    <EditFormGroup>
 
                         <label htmlFor="description">
                             Description
@@ -674,18 +696,18 @@ const EditItem = () => {
                             placeholder="Describe your item..."
                         />
 
-                    </div>
+                    </EditFormGroup>
 
-                </section>
+                </EditFormCard>
 
 
                 {/* =================================
                     PRICE + CATEGORY
                 ================================= */}
 
-                <section className="edit-form-card">
+                <EditFormCard>
 
-                    <div className="edit-card-header">
+                    <EditCardHeader>
 
                         <h2>
                             Pricing & category
@@ -696,22 +718,22 @@ const EditItem = () => {
                             of your listing.
                         </p>
 
-                    </div>
+                    </EditCardHeader>
 
 
-                    <div className="edit-form-grid">
+                    <EditFormGrid>
 
 
                         {/* Price */}
 
-                        <div className="edit-form-group">
+                        <EditFormGroup>
 
                             <label htmlFor="price">
                                 Price
                             </label>
 
 
-                            <div className="edit-price-input">
+                            <EditPriceInput>
 
                                 <span>
                                     ₹
@@ -730,14 +752,14 @@ const EditItem = () => {
                                     required
                                 />
 
-                            </div>
+                            </EditPriceInput>
 
-                        </div>
+                        </EditFormGroup>
 
 
                         {/* Category */}
 
-                        <div className="edit-form-group">
+                        <EditFormGroup>
 
                             <label htmlFor="category">
                                 Category
@@ -772,20 +794,20 @@ const EditItem = () => {
 
                             </select>
 
-                        </div>
+                        </EditFormGroup>
 
-                    </div>
+                    </EditFormGrid>
 
-                </section>
+                </EditFormCard>
 
 
                 {/* =================================
                     IMAGE
                 ================================= */}
 
-                <section className="edit-form-card">
+                <EditFormCard>
 
-                    <div className="edit-card-header">
+                    <EditCardHeader>
 
                         <h2>
                             Product image
@@ -796,7 +818,7 @@ const EditItem = () => {
                             want to replace the current one.
                         </p>
 
-                    </div>
+                    </EditCardHeader>
 
 
                     {/* ---------------------------------
@@ -805,7 +827,7 @@ const EditItem = () => {
 
                     {preview ? (
 
-                        <div className="edit-image-preview">
+                        <EditImagePreview>
 
                             <img
                                 src={preview}
@@ -813,9 +835,8 @@ const EditItem = () => {
                             />
 
 
-                            <button
+                            <EditRemoveImage
                                 type="button"
-                                className="edit-remove-image"
                                 onClick={
                                     removeSelectedImage
                                 }
@@ -825,9 +846,9 @@ const EditItem = () => {
 
                                 Remove new image
 
-                            </button>
+                            </EditRemoveImage>
 
-                        </div>
+                        </EditImagePreview>
 
 
                     ) : currentImage ? (
@@ -836,7 +857,7 @@ const EditItem = () => {
                            CURRENT IMAGE
                         --------------------------------- */
 
-                        <div className="edit-current-image">
+                        <EditCurrentImage>
 
                             <img
                                 src={currentImage}
@@ -844,16 +865,15 @@ const EditItem = () => {
                             />
 
 
-                            <label
+                            <ReplaceImageButton
                                 htmlFor="image"
-                                className="replace-image-button"
                             >
 
                                 Replace image
 
-                            </label>
+                            </ReplaceImageButton>
 
-                        </div>
+                        </EditCurrentImage>
 
 
                     ) : (
@@ -862,9 +882,8 @@ const EditItem = () => {
                            NO IMAGE
                         --------------------------------- */
 
-                        <label
+                        <EditImageUpload
                             htmlFor="image"
-                            className="edit-image-upload"
                         >
 
                             <PhotoIcon />
@@ -879,7 +898,7 @@ const EditItem = () => {
                                 PNG, JPG or WEBP · Max 5MB
                             </span>
 
-                        </label>
+                        </EditImageUpload>
 
                     )}
 
@@ -897,18 +916,17 @@ const EditItem = () => {
                         hidden
                     />
 
-                </section>
+                </EditFormCard>
 
 
                 {/* =================================
                     ACTIONS
                 ================================= */}
 
-                <div className="edit-item-actions">
+                <EditItemActions>
 
-                    <button
+                    <EditCancelButton
                         type="button"
-                        className="edit-cancel-button"
                         onClick={() =>
                             navigate(`/items/${id}`)
                         }
@@ -916,12 +934,11 @@ const EditItem = () => {
 
                         Cancel
 
-                    </button>
+                    </EditCancelButton>
 
 
-                    <button
+                    <SaveItemButton
                         type="submit"
-                        className="save-item-button"
                         disabled={saving}
                     >
 
@@ -934,13 +951,13 @@ const EditItem = () => {
                                 : "Save Changes"}
                         </span>
 
-                    </button>
+                    </SaveItemButton>
 
-                </div>
+                </EditItemActions>
 
-            </form>
+            </EditItemForm>
 
-        </div>
+        </EditItemPage>
     );
 };
 

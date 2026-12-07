@@ -1,27 +1,27 @@
 import { Outlet } from "react-router-dom";
 
+import { DashboardShell, DashboardBody, DashboardMain } from "./Layouts.styled";
 import Navbar from "../components/Navbar";
 import Sidebar from "../components/Sidebar";
 
-import "../styles/dashboard-layout.css";
 
 const DashboardLayout = () => {
     return (
-        <div className="dashboard-layout">
+        <DashboardShell>
 
             <Navbar />
 
-            <div className="dashboard-layout-body">
+            <DashboardBody>
 
                 <Sidebar />
 
-                <main className="dashboard-main">
+                <DashboardMain>
                     <Outlet />
-                </main>
+                </DashboardMain>
 
-            </div>
+            </DashboardBody>
 
-        </div>
+        </DashboardShell>
     );
 };
 

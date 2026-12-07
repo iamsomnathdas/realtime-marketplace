@@ -21,3 +21,23 @@ class Item(models.Model):
 
     def __str__(self):
         return self.name
+
+class Watchlist(models.Model):
+    user = models.ForeignKey(
+        User,
+        related_name="watchlist_items",
+        on_delete=models.CASCADE,
+    )
+    item = models.ForeignKey(
+        Item,
+        related_name="watchers",
+        on_delete=models.CASCADE,
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ("user", "item")
+        ordering = ("-created_at",)
+
+    def __str__(self):
+        return f"{self.user.username} watches {self.item.name}"

@@ -1,21 +1,51 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 import {
     ArrowLeftIcon,
     ChatBubbleLeftRightIcon,
     HeartIcon,
-    MapPinIcon,
     ShieldCheckIcon,
     UserCircleIcon,
     PencilSquareIcon,
     TrashIcon,
+    EyeIcon,
 } from "@heroicons/react/24/outline";
 
-import { getItem, deleteItem } from "../api/items";
+import { getItem, deleteItem, toggleWatchlist } from "../api/items";
 import useAuth from "../hooks/useAuth";
+import useItemViewers from "../hooks/useItemViewers";
 
-import "../styles/item-details.css";
+import {
+    ItemDetailsPage,
+    DetailsBack,
+    ItemDetailsLayout,
+    ItemDetailsImageCard,
+    ItemDetailsImage,
+    ItemDetailsNoImage,
+    SoldBadge,
+    ItemDetailsContent,
+    ItemCategory,
+    ItemDetailsTitle,
+    LiveViewersPill,
+    ItemDetailsPrice,
+    ItemDescriptionSection,
+    SellerCard,
+    SellerAvatar,
+    SellerInfo,
+    SellerLabel,
+    ItemDetailsActions,
+    ContactSellerButton,
+    FavoriteButton,
+    EditItemButton,
+    DeleteItemButton,
+    SafetyCard,
+    ItemMeta,
+    ItemDetailsState,
+    ItemDetailsSpinner,
+    DetailsBackButton,
+} from "./ItemDetails.styled";
+
 
 
 const ItemDetails = () => {
@@ -31,7 +61,10 @@ const ItemDetails = () => {
     const [error, setError] = useState("");
 
     const [deleting, setDeleting] = useState(false);
-    const [liked, setLiked] = useState(false);
+    const [watching, setWatching] = useState(false);
+    const [watchingBusy, setWatchingBusy] = useState(false);
+
+    const { viewers } = useItemViewers(id);
 
 
     // --------------------------------
@@ -50,6 +83,7 @@ const ItemDetails = () => {
                 const response = await getItem(id);
 
                 setItem(response.data);
+                setWatching(Boolean(response.data.is_watching));
 
             } catch (err) {
 
@@ -116,6 +150,27 @@ const ItemDetails = () => {
     };
 
 
+    const handleToggleWatch = async () => {
+        if (!authenticated) {
+            navigate("/login");
+            return;
+        }
+
+        try {
+            setWatchingBusy(true);
+            const response = await toggleWatchlist(id);
+            setWatching(Boolean(response.data.watching));
+        } catch (err) {
+            console.error(
+                "WATCHLIST ERROR:",
+                err.response?.data || err
+            );
+        } finally {
+            setWatchingBusy(false);
+        }
+    };
+
+
     // --------------------------------
     // Loading
     // --------------------------------
@@ -123,15 +178,15 @@ const ItemDetails = () => {
     if (loading) {
 
         return (
-            <div className="item-details-state">
+            <ItemDetailsState>
 
-                <div className="item-details-spinner" />
+                <ItemDetailsSpinner />
 
                 <p>
                     Loading item...
                 </p>
 
-            </div>
+            </ItemDetailsState>
         );
 
     }
@@ -144,7 +199,7 @@ const ItemDetails = () => {
     if (error || !item) {
 
         return (
-            <div className="item-details-state">
+            <ItemDetailsState>
 
                 <h2>
                     Item not found
@@ -155,15 +210,14 @@ const ItemDetails = () => {
                         "This item may have been removed."}
                 </p>
 
-                <Link
+                <DetailsBackButton
                     to="/items"
-                    className="details-back-button"
                 >
                     <ArrowLeftIcon />
                     Back to items
-                </Link>
+                </DetailsBackButton>
 
-            </div>
+            </ItemDetailsState>
         );
 
     }
@@ -202,90 +256,102 @@ const ItemDetails = () => {
 
 
     return (
-        <div className="item-details-page">
+        <ItemDetailsPage>
 
             {/* Back */}
 
-            <Link
+            <DetailsBack
                 to="/items"
-                className="details-back"
             >
                 <ArrowLeftIcon />
                 Back to marketplace
-            </Link>
+            </DetailsBack>
 
 
-            <div className="item-details-layout">
+            <ItemDetailsLayout>
 
                 {/* --------------------------------
                     IMAGE
                 -------------------------------- */}
 
-                <div className="item-details-image-card">
+                <ItemDetailsImageCard>
 
                     {imageUrl ? (
 
-                        <img
+                        <ItemDetailsImage
                             src={imageUrl}
                             alt={item.name}
-                            className="item-details-image"
                         />
 
                     ) : (
 
-                        <div className="item-details-no-image">
+                        <ItemDetailsNoImage>
 
                             <span>
                                 No image available
                             </span>
 
-                        </div>
+                        </ItemDetailsNoImage>
 
                     )}
 
                     {item.is_sold && (
-                        <div className="sold-badge">
+                        <SoldBadge>
                             Sold
-                        </div>
+                        </SoldBadge>
                     )}
 
-                </div>
+                </ItemDetailsImageCard>
 
 
                 {/* --------------------------------
                     DETAILS
                 -------------------------------- */}
 
-                <div className="item-details-content">
+                <ItemDetailsContent>
 
                     {/* Category */}
 
                     {item.category && (
-                        <div className="item-category">
+                        <ItemCategory>
                             {typeof item.category === "object"
                                 ? item.category.name
                                 : "Marketplace item"}
-                        </div>
+                        </ItemCategory>
                     )}
 
 
                     {/* Title */}
 
-                    <h1 className="item-details-title">
+                    <ItemDetailsTitle>
                         {item.name}
-                    </h1>
+                    </ItemDetailsTitle>
+
+
+                    {/* Live viewers */}
+
+                    {viewers !== null && (
+                        <LiveViewersPill>
+                            <EyeIcon />
+                            {viewers}{" "}
+                            {viewers === 1
+                                ? "person viewing"
+                                : "people viewing"}{" "}
+                            now
+                        </LiveViewersPill>
+                    )}
 
 
                     {/* Price */}
 
-                    <div className="item-details-price">
+                    <ItemDetailsPrice>
                         ₹{Number(item.price).toLocaleString("en-IN")}
-                    </div>
+                    </ItemDetailsPrice>
 
 
                     {/* Description */}
 
-                    <div className="item-description-section">
+                    <ItemDescriptionSection>
 
                         <h2>
                             Description
@@ -296,46 +362,45 @@ const ItemDetails = () => {
                                 "No description provided by the seller."}
                         </p>
 
-                    </div>
+                    </ItemDescriptionSection>
 
 
                     {/* Seller */}
 
-                    <div className="seller-card">
+                    <SellerCard>
 
-                        <div className="seller-avatar">
+                        <SellerAvatar>
 
                             <UserCircleIcon />
 
-                        </div>
+                        </SellerAvatar>
 
-                        <div className="seller-info">
+                        <SellerInfo>
 
-                            <span className="seller-label">
+                            <SellerLabel>
                                 Listed by
-                            </span>
+                            </SellerLabel>
 
                             <strong>
-                                {item.created_by?.username ||
-                                    item.created_by?.name ||
+                                {item.created_by_username ||
+                                    item.created_by?.username ||
                                     "Seller"}
                             </strong>
 
-                        </div>
+                        </SellerInfo>
 
-                    </div>
+                    </SellerCard>
 
 
                     {/* Actions */}
 
-                    <div className="item-details-actions">
+                    <ItemDetailsActions>
 
                         {!isOwner && !item.is_sold && (
 
                             <>
 
-                                <button
-                                    className="contact-seller-button"
+                                <ContactSellerButton
                                     onClick={() =>
                                         navigate(
                                             `/conversations?item=${item.id}`
@@ -347,24 +412,23 @@ const ItemDetails = () => {
 
                                     Contact seller
 
-                                </button>
+                                </ContactSellerButton>
 
 
-                                <button
-                                    className={`favorite-button ${
-                                        liked
-                                            ? "liked"
-                                            : ""
-                                    }`}
-                                    onClick={() =>
-                                        setLiked(!liked)
+                                <FavoriteButton
+                                    $liked={watching}
+                                    onClick={handleToggleWatch}
+                                    disabled={watchingBusy}
+                                    title={
+                                        watching
+                                            ? "Remove from watchlist"
+                                            : "Add to watchlist"
                                     }
-                                    title="Add to favorites"
                                 >
 
                                     <HeartIcon />
 
-                                </button>
+                                </FavoriteButton>
 
                             </>
 
@@ -375,8 +439,7 @@ const ItemDetails = () => {
 
                             <>
 
-                                <button
-                                    className="edit-item-button"
+                                <EditItemButton
                                     onClick={() =>
                                         navigate(
                                             `/dashboard/items/${item.id}/edit`
@@ -388,11 +451,10 @@ const ItemDetails = () => {
 
                                     Edit item
 
-                                </button>
+                                </EditItemButton>
 
 
-                                <button
-                                    className="delete-item-button"
+                                <DeleteItemButton
                                     onClick={handleDelete}
                                     disabled={deleting}
                                 >
@@ -403,18 +465,18 @@ const ItemDetails = () => {
                                         ? "Deleting..."
                                         : "Delete"}
 
-                                </button>
+                                </DeleteItemButton>
 
                             </>
 
                         )}
 
-                    </div>
+                    </ItemDetailsActions>
 
 
                     {/* Safety */}
 
-                    <div className="safety-card">
+                    <SafetyCard>
 
                         <ShieldCheckIcon />
 
@@ -432,16 +494,16 @@ const ItemDetails = () => {
 
                         </div>
 
-                    </div>
+                    </SafetyCard>
 
-                </div>
+                </ItemDetailsContent>
 
-            </div>
+            </ItemDetailsLayout>
 
 
             {/* Item metadata */}
 
-            <div className="item-meta">
+            <ItemMeta>
 
                 <div>
 
@@ -478,9 +540,21 @@ const ItemDetails = () => {
 
                 </div>
 
-            </div>
+                <div>
 
-        </div>
+                    <span>
+                        Watching
+                    </span>
+
+                    <strong>
+                        {item.watcher_count ?? 0}
+                    </strong>
+
+                </div>
+
+            </ItemMeta>
+
+        </ItemDetailsPage>
     );
 };
 

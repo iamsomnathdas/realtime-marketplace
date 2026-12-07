@@ -2,12 +2,10 @@ import { useEffect, useState } from "react";
 import {
     ChatBubbleLeftRightIcon,
     MagnifyingGlassIcon,
-    ArrowRightIcon,
     UserCircleIcon,
 } from "@heroicons/react/24/outline";
 
 import {
-    Link,
     useSearchParams,
     useNavigate,
 } from "react-router-dom";
@@ -19,7 +17,29 @@ import {
 
 import useAuth from "../hooks/useAuth";
 
-import "../styles/conversations.css";
+import {
+    ConversationsPage,
+    ConversationsHeader,
+    ConversationsEyebrow,
+    ConversationsToolbar,
+    ConversationSearch,
+    ConversationCount,
+    ConversationsEmpty,
+    ConversationsEmptyIcon,
+    BrowseItemsButton,
+    ConversationList,
+    ConversationCard,
+    ConversationCardAvatar,
+    ConversationCardContent,
+    ConversationCardTop,
+    ConversationItemName,
+    ConversationUnread,
+    ConversationCardArrow,
+    ConversationsState,
+    ConversationsSpinner,
+    ConversationsError,
+} from "./Conversations.styled";
+
 
 const Conversations = () => {
     const [conversations, setConversations] = useState([]);
@@ -258,10 +278,10 @@ const Conversations = () => {
 
     if (loading) {
         return (
-            <div className="conversations-page">
-                <div className="conversations-state">
+            <ConversationsPage>
+                <ConversationsState>
 
-                    <div className="conversations-spinner" />
+                    <ConversationsSpinner />
 
                     <h2>
                         {searchParams.get("item")
@@ -273,8 +293,8 @@ const Conversations = () => {
                         Please wait while we load your messages.
                     </p>
 
-                </div>
-            </div>
+                </ConversationsState>
+            </ConversationsPage>
         );
     }
 
@@ -283,17 +303,17 @@ const Conversations = () => {
     // ========================================
 
     return (
-        <div className="conversations-page">
+        <ConversationsPage>
 
             {/* Header */}
 
-            <div className="conversations-header">
+            <ConversationsHeader>
 
                 <div>
 
-                    <span className="conversations-eyebrow">
+                    <ConversationsEyebrow>
                         MESSAGES
-                    </span>
+                    </ConversationsEyebrow>
 
                     <h1>
                         Conversations
@@ -306,13 +326,13 @@ const Conversations = () => {
 
                 </div>
 
-            </div>
+            </ConversationsHeader>
 
 
             {/* Error */}
 
             {error && (
-                <div className="conversations-error">
+                <ConversationsError>
 
                     <strong>
                         Something went wrong
@@ -338,7 +358,7 @@ const Conversations = () => {
                         Try again
                     </button>
 
-                </div>
+                </ConversationsError>
             )}
 
 
@@ -347,9 +367,9 @@ const Conversations = () => {
 
                     {/* Search */}
 
-                    <div className="conversations-toolbar">
+                    <ConversationsToolbar>
 
-                        <div className="conversation-search">
+                        <ConversationSearch>
 
                             <MagnifyingGlassIcon />
 
@@ -364,14 +384,14 @@ const Conversations = () => {
                                 }
                             />
 
-                        </div>
+                        </ConversationSearch>
 
-                    </div>
+                    </ConversationsToolbar>
 
 
                     {/* Count */}
 
-                    <div className="conversation-count">
+                    <ConversationCount>
 
                         {filteredConversations.length}{" "}
 
@@ -379,20 +399,20 @@ const Conversations = () => {
                             ? "conversation"
                             : "conversations"}
 
-                    </div>
+                    </ConversationCount>
 
 
                     {/* Empty */}
 
                     {filteredConversations.length === 0 ? (
 
-                        <div className="conversations-empty">
+                        <ConversationsEmpty>
 
-                            <div className="conversations-empty-icon">
+                            <ConversationsEmptyIcon>
 
                                 <ChatBubbleLeftRightIcon />
 
-                            </div>
+                            </ConversationsEmptyIcon>
 
                             <h2>
                                 {search
@@ -407,23 +427,22 @@ const Conversations = () => {
                             </p>
 
                             {!search && (
-                                <Link
+                                <BrowseItemsButton
                                     to="/items"
-                                    className="browse-items-button"
                                 >
                                     Browse items
-                                </Link>
+                                </BrowseItemsButton>
                             )}
 
-                        </div>
+                        </ConversationsEmpty>
 
                     ) : (
 
-                        <div className="conversation-list">
+                        <ConversationList>
 
                             {filteredConversations.map(
                                 (conversation) => (
-                                    <ConversationCard
+                                    <ConversationCardView
                                         key={
                                             conversation.id
                                         }
@@ -434,14 +453,14 @@ const Conversations = () => {
                                 )
                             )}
 
-                        </div>
+                        </ConversationList>
 
                     )}
 
                 </>
             )}
 
-        </div>
+        </ConversationsPage>
     );
 };
 
@@ -450,7 +469,7 @@ const Conversations = () => {
 // Conversation Card
 // ========================================
 
-const ConversationCard = ({
+const ConversationCardView = ({
     conversation,
 }) => {
 
@@ -545,14 +564,13 @@ const ConversationCard = ({
         null;
 
     return (
-        <Link
+        <ConversationCard
             to={`/conversations/${conversation.id}`}
-            className="conversation-card"
         >
 
             {/* Image */}
 
-            <div className="conversation-card-avatar">
+            <ConversationCardAvatar>
 
                 {image ? (
 
@@ -571,47 +589,45 @@ const ConversationCard = ({
 
                 )}
 
-            </div>
+            </ConversationCardAvatar>
 
 
             {/* Content */}
 
-            <div className="conversation-card-content">
+            <ConversationCardContent>
 
-                <div className="conversation-card-top">
+                <ConversationCardTop>
 
                     <h2>
                         {participantName}
                     </h2>
 
                     {unread > 0 && (
-                        <span className="conversation-unread">
+                        <ConversationUnread>
                             {unread}
-                        </span>
+                        </ConversationUnread>
                     )}
 
-                </div>
+                </ConversationCardTop>
 
 
-                <span className="conversation-item-name">
+                <ConversationItemName>
                     {itemName}
-                </span>
+                </ConversationItemName>
 
 
                 <p>
                     {lastMessage}
                 </p>
 
-            </div>
+            </ConversationCardContent>
 
 
             {/* Arrow */}
 
-            <ArrowRightIcon
-                className="conversation-card-arrow"
-            />
+            <ConversationCardArrow />
 
-        </Link>
+        </ConversationCard>
     );
 };
 

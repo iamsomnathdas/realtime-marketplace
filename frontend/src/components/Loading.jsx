@@ -1,14 +1,18 @@
-import "../styles/loading.css";
+import {
+    LoadingContainer,
+    LoadingSpinner,
+    LoadingText,
+} from "./Loading.styled";
 
 const Loading = ({ message = "Loading..." }) => {
     return (
-        <div className="loading-container">
-            <div className="loading-spinner"></div>
+        <LoadingContainer>
+            <LoadingSpinner />
 
-            <p className="loading-text">
+            <LoadingText>
                 {message}
-            </p>
-        </div>
+            </LoadingText>
+        </LoadingContainer>
     );
 };
 

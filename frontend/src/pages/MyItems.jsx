@@ -16,7 +16,37 @@ import {
 
 import { getMyItems, deleteItem } from "../api/dashboard";
 
-import "../styles/my-items.css";
+import {
+    MyItemsPage,
+    MyItemsHeader,
+    MyItemsEyebrow,
+    MyItemsCreateButton,
+    MyItemsStats,
+    MyItemsStatCard,
+    MyItemsStatIcon,
+    MyItemsToolbar,
+    MyItemsSearch,
+    MyItemsFilter,
+    MyItemsResultCount,
+    MyItemCard,
+    MyItemImage,
+    ItemStatus,
+    MyItemContent,
+    MyItemDescription,
+    MyItemPrice,
+    MyItemCategory,
+    MyItemActions,
+    ItemActionView,
+    ItemActionEdit,
+    ItemActionDelete,
+    MyItemsEmpty,
+    EmptyIcon,
+    MyItemsEmptyButton,
+    MyItemsLoading,
+    MyItemsSpinner,
+    MyItemsError,
+} from "./MyItems.styled";
+
 
 const MyItems = () => {
     const [items, setItems] = useState([]);
@@ -177,36 +207,36 @@ const MyItems = () => {
 
     if (loading) {
         return (
-            <div className="my-items-page">
+            <MyItemsPage>
 
-                <div className="my-items-loading">
+                <MyItemsLoading>
 
-                    <div className="loading-spinner" />
+                    <MyItemsSpinner />
 
                     <p>
                         Loading your items...
                     </p>
 
-                </div>
+                </MyItemsLoading>
 
-            </div>
+            </MyItemsPage>
         );
     }
 
     return (
-        <div className="my-items-page">
+        <MyItemsPage>
 
             {/* =========================
                 HEADER
             ========================= */}
 
-            <div className="my-items-header">
+            <MyItemsHeader>
 
                 <div>
 
-                    <span className="my-items-eyebrow">
+                    <MyItemsEyebrow>
                         Marketplace
-                    </span>
+                    </MyItemsEyebrow>
 
                     <h1>
                         My Items
@@ -219,36 +249,35 @@ const MyItems = () => {
 
                 </div>
 
-                <Link
+                <MyItemsCreateButton
                     to="/dashboard/items/create"
-                    className="my-items-create-button"
                 >
                     <PlusIcon />
 
                     Add Item
-                </Link>
+                </MyItemsCreateButton>
 
-            </div>
+            </MyItemsHeader>
 
             {/* =========================
                 ERROR
             ========================= */}
 
             {error && (
-                <div className="my-items-error">
+                <MyItemsError>
                     {error}
 
                     <button onClick={loadItems}>
                         Try again
                     </button>
-                </div>
+                </MyItemsError>
             )}
 
             {/* =========================
                 STATISTICS
             ========================= */}
 
-            <div className="my-items-stats">
+            <MyItemsStats>
 
                 <StatCard
                     icon={<CubeIcon />}
@@ -274,15 +303,15 @@ const MyItems = () => {
                     value={soldItems}
                 />
 
-            </div>
+            </MyItemsStats>
 
             {/* =========================
                 TOOLBAR
             ========================= */}
 
-            <div className="my-items-toolbar">
+            <MyItemsToolbar>
 
-                <div className="my-items-search">
+                <MyItemsSearch>
 
                     <MagnifyingGlassIcon />
 
@@ -295,9 +324,9 @@ const MyItems = () => {
                         }
                     />
 
-                </div>
+                </MyItemsSearch>
 
-                <div className="my-items-filter">
+                <MyItemsFilter>
 
                     <FunnelIcon />
 
@@ -325,22 +354,22 @@ const MyItems = () => {
 
                     </select>
 
-                </div>
+                </MyItemsFilter>
 
-            </div>
+            </MyItemsToolbar>
 
             {/* =========================
                 RESULT COUNT
             ========================= */}
 
-            <div className="my-items-result-count">
+            <MyItemsResultCount>
 
                 {filteredItems.length}{" "}
                 {filteredItems.length === 1
                     ? "item"
                     : "items"}
 
-            </div>
+            </MyItemsResultCount>
 
             {/* =========================
                 ITEMS
@@ -348,11 +377,11 @@ const MyItems = () => {
 
             {filteredItems.length === 0 ? (
 
-                <div className="my-items-empty">
+                <MyItemsEmpty>
 
-                    <div className="empty-icon">
+                    <EmptyIcon>
                         <CubeIcon />
-                    </div>
+                    </EmptyIcon>
 
                     <h2>
                         No items found
@@ -365,16 +394,15 @@ const MyItems = () => {
                     </p>
 
                     {!search && (
-                        <Link
+                        <MyItemsEmptyButton
                             to="/dashboard/items/create"
-                            className="my-items-empty-button"
                         >
                             <PlusIcon />
                             Create your first item
-                        </Link>
+                        </MyItemsEmptyButton>
                     )}
 
-                </div>
+                </MyItemsEmpty>
 
             ) : (
 
@@ -393,7 +421,7 @@ const MyItems = () => {
 
             )}
 
-        </div>
+        </MyItemsPage>
     );
 };
 
@@ -408,11 +436,11 @@ const StatCard = ({
     value,
 }) => {
     return (
-        <div className="my-items-stat-card">
+        <MyItemsStatCard>
 
-            <div className="my-items-stat-icon">
+            <MyItemsStatIcon>
                 {icon}
-            </div>
+            </MyItemsStatIcon>
 
             <div>
                 <span>
@@ -424,7 +452,7 @@ const StatCard = ({
                 </strong>
             </div>
 
-        </div>
+        </MyItemsStatCard>
     );
 };
 
@@ -493,7 +521,7 @@ const ItemCard = ({
         "Uncategorized";
 
     return (
-        <article className="my-item-card">
+        <MyItemCard>
 
             {/* =========================
                 IMAGE
@@ -504,7 +532,7 @@ const ItemCard = ({
                 className="my-item-image-link"
             >
 
-                <div className="my-item-image">
+                <MyItemImage>
 
                     {image ? (
                         <img
@@ -526,15 +554,13 @@ const ItemCard = ({
                         </div>
                     )}
 
-                    <span
-                        className={`item-status item-status-${itemStatus}`}
-                    >
+                    <ItemStatus $status={itemStatus}>
                         {item.is_sold
                             ? "Sold"
                             : "Available"}
-                    </span>
+                    </ItemStatus>
 
-                </div>
+                </MyItemImage>
 
             </Link>
 
@@ -543,54 +569,51 @@ const ItemCard = ({
                 CONTENT
             ========================= */}
 
-            <div className="my-item-content">
+            <MyItemContent>
 
-                <span className="my-item-category">
+                <MyItemCategory>
                     {category}
-                </span>
+                </MyItemCategory>
 
                 <h2>
                     {title}
                 </h2>
 
-                <p className="my-item-description">
+                <MyItemDescription>
                     {description}
-                </p>
+                </MyItemDescription>
 
-                <div className="my-item-price">
+                <MyItemPrice>
                     {price}
-                </div>
+                </MyItemPrice>
 
-            </div>
+            </MyItemContent>
 
 
             {/* =========================
                 ACTIONS
             ========================= */}
 
-            <div className="my-item-actions">
+            <MyItemActions>
 
-                <Link
+                <ItemActionView
                     to={`/items/${item.id}`}
-                    className="item-action-view"
                 >
                     <EyeIcon />
                     View
-                </Link>
+                </ItemActionView>
 
 
-                <Link
+                <ItemActionEdit
                     to={`/dashboard/items/${item.id}/edit`}
-                    className="item-action-edit"
                 >
                     <PencilSquareIcon />
                     Edit
-                </Link>
+                </ItemActionEdit>
 
 
-                <button
+                <ItemActionDelete
                     type="button"
-                    className="item-action-delete"
                     onClick={() =>
                         onDelete(item.id)
                     }
@@ -603,11 +626,11 @@ const ItemCard = ({
                     {deletingId === item.id
                         ? "Deleting..."
                         : "Delete"}
-                </button>
+                </ItemActionDelete>
 
-            </div>
+            </MyItemActions>
 
-        </article>
+        </MyItemCard>
     );
 };
 

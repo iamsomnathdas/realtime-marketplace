@@ -5,7 +5,6 @@ import {
 } from "react";
 
 import {
-    Link,
     useParams,
 } from "react-router-dom";
 
@@ -25,7 +24,41 @@ import {
 
 import useAuth from "../hooks/useAuth";
 
-import "../styles/chat.css";
+import {
+    ChatPage,
+    ChatHeader,
+    ChatBack,
+    ChatAvatarWrapper,
+    ChatUserAvatar,
+    ChatStatusDotAvatar,
+    ChatUserInfo,
+    ChatItemLink,
+    ChatConnectionStatus,
+    ChatStatusIconDot,
+    ChatMoreButton,
+    ChatError,
+    ChatItemBanner,
+    ChatItemImage,
+    ChatItemDetails,
+    ChatMessages,
+    ChatEmpty,
+    ChatEmptyIcon,
+    ChatMessage,
+    ChatBubbleWrapper,
+    ChatBubbleRow,
+    ChatBubble,
+    ChatReactionTrigger,
+    ChatReactionPicker,
+    ChatReactionBtn,
+    ChatReactionPills,
+    ChatReactionPill,
+    Count,
+    ChatComposer,
+    ChatState,
+    ChatSpinner,
+    ChatBackButton,
+} from "./Chat.styled";
+
 
 
 const REACTION_EMOJIS = ["👍", "❤️", "😂", "😮", "😢", "🔥"];
@@ -608,15 +641,15 @@ const Chat = () => {
     if (loading) {
 
         return (
-            <div className="chat-state">
+            <ChatState>
 
-                <div className="chat-spinner" />
+                <ChatSpinner />
 
                 <p>
                     Loading conversation...
                 </p>
 
-            </div>
+            </ChatState>
         );
 
     }
@@ -629,7 +662,7 @@ const Chat = () => {
     if (!conversation) {
 
         return (
-            <div className="chat-state">
+            <ChatState>
 
                 <h2>
                     Conversation unavailable
@@ -640,15 +673,14 @@ const Chat = () => {
                         "This conversation could not be found."}
                 </p>
 
-                <Link
+                <ChatBackButton
                     to="/conversations"
-                    className="chat-back-button"
                 >
                     <ArrowLeftIcon />
                     Back to conversations
-                </Link>
+                </ChatBackButton>
 
-            </div>
+            </ChatState>
         );
 
     }
@@ -726,27 +758,26 @@ const Chat = () => {
 
     return (
 
-        <div className="chat-page">
+        <ChatPage>
 
 
             {/* HEADER */}
 
-            <header className="chat-header">
+            <ChatHeader>
 
-                <Link
+                <ChatBack
                     to="/conversations"
-                    className="chat-back"
                 >
                     <ArrowLeftIcon />
-                </Link>
+                </ChatBack>
 
 
-                <div className="chat-avatar-wrapper">
-                    <div className="chat-user-avatar">
+                <ChatAvatarWrapper>
+                    <ChatUserAvatar>
                         <UserCircleIcon />
-                    </div>
-                    <span
-                        className={`chat-status-dot-avatar ${
+                    </ChatUserAvatar>
+                    <ChatStatusDotAvatar
+                        $status={
                             partnerOnline ||
                             connectionStatus ===
                             "connected"
@@ -755,33 +786,32 @@ const Chat = () => {
                                   "connecting"
                                 ? "connecting"
                                 : "disconnected"
-                        }`}
+                        }
                     />
-                </div>
+                </ChatAvatarWrapper>
 
 
-                <div className="chat-user-info">
+                <ChatUserInfo>
 
                     <h1>
                         {participantName}
                     </h1>
 
                     {item && (
-                        <Link
+                        <ChatItemLink
                             to={`/items/${item.id}`}
-                            className="chat-item-link"
                         >
                             {item.name ||
                                 item.title ||
                                 "Marketplace item"}
-                        </Link>
+                        </ChatItemLink>
                     )}
 
-                </div>
+                </ChatUserInfo>
 
 
-                <div
-                    className={`chat-connection-status ${
+                <ChatConnectionStatus
+                    $status={
                         partnerOnline ||
                         connectionStatus ===
                         "connected"
@@ -790,9 +820,9 @@ const Chat = () => {
                               "connecting"
                             ? "connecting"
                             : "disconnected"
-                    }`}
+                    }
                 >
-                    <span className="chat-status-icon-dot" />
+                    <ChatStatusIconDot />
                     {partnerOnline ||
                     connectionStatus ===
                     "connected"
@@ -801,26 +831,25 @@ const Chat = () => {
                           "connecting"
                         ? "Connecting..."
                         : "Offline"}
-                </div>
+                </ChatConnectionStatus>
 
 
-                <button
+                <ChatMoreButton
                     type="button"
-                    className="chat-more-button"
                 >
                     <EllipsisVerticalIcon />
-                </button>
+                </ChatMoreButton>
 
-            </header>
+            </ChatHeader>
 
 
             {/* ERROR */}
 
             {error && (
 
-                <div className="chat-error">
+                <ChatError>
                     {error}
-                </div>
+                </ChatError>
 
             )}
 
@@ -829,12 +858,11 @@ const Chat = () => {
 
             {item && (
 
-                <Link
+                <ChatItemBanner
                     to={`/items/${item.id}`}
-                    className="chat-item-banner"
                 >
 
-                    <div className="chat-item-image">
+                    <ChatItemImage>
 
                         {(
                             item.image ||
@@ -863,10 +891,10 @@ const Chat = () => {
 
                         )}
 
-                    </div>
+                    </ChatItemImage>
 
 
-                    <div className="chat-item-details">
+                    <ChatItemDetails>
 
                         <span>
                             Item
@@ -893,24 +921,24 @@ const Chat = () => {
 
                         )}
 
-                    </div>
+                    </ChatItemDetails>
 
-                </Link>
+                </ChatItemBanner>
 
             )}
 
 
             {/* MESSAGES */}
 
-            <main className="chat-messages">
+            <ChatMessages>
 
                 {messages.length === 0 ? (
 
-                    <div className="chat-empty">
+                    <ChatEmpty>
 
-                        <div className="chat-empty-icon">
+                        <ChatEmptyIcon>
                             <PaperAirplaneIcon />
-                        </div>
+                        </ChatEmptyIcon>
 
                         <h2>
                             Start the conversation
@@ -922,7 +950,7 @@ const Chat = () => {
                             {" "}about this item.
                         </p>
 
-                    </div>
+                    </ChatEmpty>
 
                 ) : (
 
@@ -1006,24 +1034,20 @@ const Chat = () => {
 
                             return (
 
-                                <div
+                                <ChatMessage
                                     key={
                                         msg.id
                                     }
-                                    className={
-                                        `chat-message ${
-                                            mine
-                                                ? "chat-message-mine"
-                                                : "chat-message-theirs"
-                                        }`
+                                    $mine={
+                                        mine
                                     }
                                 >
 
-                                    <div className="chat-bubble-wrapper">
+                                    <ChatBubbleWrapper>
 
-                                        <div className="chat-bubble-row">
+                                        <ChatBubbleRow>
 
-                                            <div className="chat-bubble">
+                                            <ChatBubble>
 
                                                 <p>
                                                     {content}
@@ -1037,17 +1061,15 @@ const Chat = () => {
 
                                                 )}
 
-                                            </div>
+                                            </ChatBubble>
 
 
-                                            <button
+                                            <ChatReactionTrigger
                                                 type="button"
-                                                className={`chat-reaction-trigger ${
+                                                $active={
                                                     activeReactionPickerId ===
                                                     msg.id
-                                                        ? "active"
-                                                        : ""
-                                                }`}
+                                                }
                                                 onClick={() =>
                                                     setActiveReactionPickerId(
                                                         activeReactionPickerId ===
@@ -1059,25 +1081,24 @@ const Chat = () => {
                                                 title="React to message"
                                             >
                                                 <FaceSmileIcon />
-                                            </button>
+                                            </ChatReactionTrigger>
 
 
                                             {activeReactionPickerId ===
                                                 msg.id && (
 
-                                                <div className="chat-reaction-picker">
+                                                <ChatReactionPicker>
 
                                                     {REACTION_EMOJIS.map(
                                                         (
                                                             emoji
                                                         ) => (
 
-                                                            <button
+                                                            <ChatReactionBtn
                                                                 key={
                                                                     emoji
                                                                 }
                                                                 type="button"
-                                                                className="chat-reaction-btn"
                                                                 onClick={() =>
                                                                     handleToggleReaction(
                                                                         msg.id,
@@ -1086,16 +1107,16 @@ const Chat = () => {
                                                                 }
                                                             >
                                                                 {emoji}
-                                                            </button>
+                                                            </ChatReactionBtn>
 
                                                         )
                                                     )}
 
-                                                </div>
+                                                </ChatReactionPicker>
 
                                             )}
 
-                                        </div>
+                                        </ChatBubbleRow>
 
 
                                         {Object.keys(
@@ -1103,7 +1124,7 @@ const Chat = () => {
                                         ).length >
                                             0 && (
 
-                                            <div className="chat-reaction-pills">
+                                            <ChatReactionPills>
 
                                                 {Object.entries(
                                                     groupedReactions
@@ -1134,16 +1155,14 @@ const Chat = () => {
 
                                                         return (
 
-                                                            <button
+                                                            <ChatReactionPill
                                                                 key={
                                                                     emoji
                                                                 }
                                                                 type="button"
-                                                                className={`chat-reaction-pill ${
+                                                                $active={
                                                                     hasReacted
-                                                                        ? "active"
-                                                                        : ""
-                                                                }`}
+                                                                }
                                                                 onClick={() =>
                                                                     handleToggleReaction(
                                                                         msg.id,
@@ -1169,26 +1188,26 @@ const Chat = () => {
                                                                     {emoji}
                                                                 </span>
 
-                                                                <span className="count">
+                                                                <Count>
                                                                     {
                                                                         list.length
                                                                     }
-                                                                </span>
+                                                                </Count>
 
-                                                            </button>
+                                                            </ChatReactionPill>
 
                                                         );
 
                                                     }
                                                 )}
 
-                                            </div>
+                                            </ChatReactionPills>
 
                                         )}
 
-                                    </div>
+                                    </ChatBubbleWrapper>
 
-                                </div>
+                                </ChatMessage>
 
                             );
 
@@ -1204,13 +1223,12 @@ const Chat = () => {
                     }
                 />
 
-            </main>
+            </ChatMessages>
 
 
             {/* COMPOSER */}
 
-            <form
-                className="chat-composer"
+            <ChatComposer
                 onSubmit={
                     handleSend
                 }
@@ -1237,9 +1255,9 @@ const Chat = () => {
                     <PaperAirplaneIcon />
                 </button>
 
-            </form>
+            </ChatComposer>
 
-        </div>
+        </ChatPage>
 
     );
 

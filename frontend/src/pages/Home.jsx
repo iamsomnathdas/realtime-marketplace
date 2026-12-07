@@ -8,41 +8,74 @@ import {
 
 import { Link } from "react-router-dom";
 
-import "../styles/home.css";
+import {
+    Home as HomeRoot,
+    Hero,
+    HeroGrid,
+    HeroBadge,
+    HeroBadgeDot,
+    HeroTitle,
+    HeroDescription,
+    HeroActions,
+    HeroVisual,
+    HeroCard,
+    HeroCardHeader,
+    HeroCardTitle,
+    HeroCardStatus,
+    HeroProduct,
+    HeroProductImage,
+    HeroProductInfo,
+    HeroProductName,
+    HeroProductMeta,
+    HeroProductPrice,
+    Features,
+    SectionHeading,
+    SectionLabel,
+    SectionTitle,
+    SectionDescription,
+    FeatureGrid,
+    FeatureCard as FeatureCardStyled,
+    FeatureIcon,
+    HomeCta,
+    CtaBox,
+    CtaTitle,
+    CtaDescription,
+} from "./Home.styled";
+
 
 const Home = () => {
     return (
-        <div className="home">
+        <HomeRoot>
 
             {/* =========================
                 Hero
             ========================= */}
 
-            <section className="hero">
+            <Hero>
 
-                <div className="container hero-grid">
+                <HeroGrid>
 
                     <div className="hero-content">
 
-                        <div className="hero-badge">
-                            <span className="hero-badge-dot" />
+                        <HeroBadge>
+                            <HeroBadgeDot />
                             Modern local marketplace
-                        </div>
+                        </HeroBadge>
 
-                        <h1 className="hero-title">
+                        <HeroTitle>
                             Buy. Sell.
                             <br />
                             <span>Connect.</span>
-                        </h1>
+                        </HeroTitle>
 
-                        <p className="hero-description">
+                        <HeroDescription>
                             Discover great products from local
                             sellers, list your own items, and
                             communicate directly through real-time
                             messaging.
-                        </p>
+                        </HeroDescription>
 
-                        <div className="hero-actions">
+                        <HeroActions>
 
                             <Link
                                 to="/items"
@@ -58,148 +91,148 @@ const Home = () => {
                                 Start selling
                             </Link>
 
-                        </div>
+                        </HeroActions>
 
                     </div>
 
 
                     {/* Hero marketplace preview */}
 
-                    <div className="hero-visual">
+                    <HeroVisual>
 
-                        <div className="hero-card">
+                        <HeroCard>
 
-                            <div className="hero-card-header">
+                            <HeroCardHeader>
 
-                                <div className="hero-card-title">
+                                <HeroCardTitle>
                                     Latest listings
-                                </div>
+                                </HeroCardTitle>
 
-                                <div className="hero-card-status">
+                                <HeroCardStatus>
                                     <span />
                                     Live
-                                </div>
+                                </HeroCardStatus>
 
-                            </div>
+                            </HeroCardHeader>
 
 
                             {/* Product 1 */}
 
-                            <div className="hero-product">
+                            <HeroProduct>
 
-                                <div className="hero-product-image">
+                                <HeroProductImage>
                                     <ShoppingBagIcon />
-                                </div>
+                                </HeroProductImage>
 
-                                <div className="hero-product-info">
+                                <HeroProductInfo>
 
-                                    <div className="hero-product-name">
+                                    <HeroProductName>
                                         Modern Laptop
-                                    </div>
+                                    </HeroProductName>
 
-                                    <div className="hero-product-meta">
+                                    <HeroProductMeta>
                                         Electronics · New
-                                    </div>
+                                    </HeroProductMeta>
 
-                                </div>
+                                </HeroProductInfo>
 
-                                <div className="hero-product-price">
+                                <HeroProductPrice>
                                     ₹45,000
-                                </div>
+                                </HeroProductPrice>
 
-                            </div>
+                            </HeroProduct>
 
 
                             {/* Product 2 */}
 
-                            <div className="hero-product">
+                            <HeroProduct>
 
-                                <div className="hero-product-image">
+                                <HeroProductImage>
                                     <BoltIcon />
-                                </div>
+                                </HeroProductImage>
 
-                                <div className="hero-product-info">
+                                <HeroProductInfo>
 
-                                    <div className="hero-product-name">
+                                    <HeroProductName>
                                         Gaming Console
-                                    </div>
+                                    </HeroProductName>
 
-                                    <div className="hero-product-meta">
+                                    <HeroProductMeta>
                                         Electronics · Used
-                                    </div>
+                                    </HeroProductMeta>
 
-                                </div>
+                                </HeroProductInfo>
 
-                                <div className="hero-product-price">
+                                <HeroProductPrice>
                                     ₹28,000
-                                </div>
+                                </HeroProductPrice>
 
-                            </div>
+                            </HeroProduct>
 
 
                             {/* Product 3 */}
 
-                            <div className="hero-product">
+                            <HeroProduct>
 
-                                <div className="hero-product-image">
+                                <HeroProductImage>
                                     <ShoppingBagIcon />
-                                </div>
+                                </HeroProductImage>
 
-                                <div className="hero-product-info">
+                                <HeroProductInfo>
 
-                                    <div className="hero-product-name">
+                                    <HeroProductName>
                                         Office Chair
-                                    </div>
+                                    </HeroProductName>
 
-                                    <div className="hero-product-meta">
+                                    <HeroProductMeta>
                                         Furniture
-                                    </div>
+                                    </HeroProductMeta>
 
-                                </div>
+                                </HeroProductInfo>
 
-                                <div className="hero-product-price">
+                                <HeroProductPrice>
                                     ₹6,500
-                                </div>
+                                </HeroProductPrice>
 
-                            </div>
+                            </HeroProduct>
 
-                        </div>
+                        </HeroCard>
 
-                    </div>
+                    </HeroVisual>
 
-                </div>
+                </HeroGrid>
 
-            </section>
+            </Hero>
 
 
             {/* =========================
                 Features
             ========================= */}
 
-            <section className="features">
+            <Features>
 
                 <div className="container">
 
-                    <div className="section-heading">
+                    <SectionHeading>
 
-                        <div className="section-label">
+                        <SectionLabel>
                             Everything you need
-                        </div>
+                        </SectionLabel>
 
-                        <h2 className="section-title">
+                        <SectionTitle>
                             A simpler way to buy and sell
-                        </h2>
+                        </SectionTitle>
 
-                        <p className="section-description">
+                        <SectionDescription>
                             Everything is designed around making
                             marketplace interactions simple,
                             transparent, and convenient.
-                        </p>
+                        </SectionDescription>
 
-                    </div>
+                    </SectionHeading>
 
 
-                    <div className="feature-grid">
+                    <FeatureGrid>
 
                         <FeatureCard
                             icon={<MagnifyingGlassIcon />}
@@ -219,33 +252,33 @@ const Home = () => {
                             description="Authentication and protected APIs keep your marketplace account secure."
                         />
 
-                    </div>
+                    </FeatureGrid>
 
                 </div>
 
-            </section>
+            </Features>
 
 
             {/* =========================
                 CTA
             ========================= */}
 
-            <section className="home-cta">
+            <HomeCta>
 
                 <div className="container">
 
-                    <div className="cta-box">
+                    <CtaBox>
 
                         <div>
 
-                            <h2 className="cta-title">
+                            <CtaTitle>
                                 Ready to sell something?
-                            </h2>
+                            </CtaTitle>
 
-                            <p className="cta-description">
+                            <CtaDescription>
                                 Create your account and publish
                                 your first listing in minutes.
-                            </p>
+                            </CtaDescription>
 
                         </div>
 
@@ -256,13 +289,13 @@ const Home = () => {
                             Create an account
                         </Link>
 
-                    </div>
+                    </CtaBox>
 
                 </div>
 
-            </section>
+            </HomeCta>
 
-        </div>
+        </HomeRoot>
     );
 };
 
@@ -277,11 +310,11 @@ const FeatureCard = ({
     description,
 }) => {
     return (
-        <article className="feature-card">
+        <FeatureCardStyled>
 
-            <div className="feature-icon">
+            <FeatureIcon>
                 {icon}
-            </div>
+            </FeatureIcon>
 
             <h3>
                 {title}
@@ -291,7 +324,7 @@ const FeatureCard = ({
                 {description}
             </p>
 
-        </article>
+        </FeatureCardStyled>
     );
 };
 

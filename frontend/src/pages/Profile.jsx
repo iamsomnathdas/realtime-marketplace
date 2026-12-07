@@ -10,7 +10,32 @@ import {
 import useAuth from "../hooks/useAuth";
 import { updateProfile } from "../api/auth";
 
-import "../styles/profile.css";
+import {
+    ProfilePage,
+    ProfileLoading,
+    ProfileError,
+    ProfilePageHeader,
+    ProfileEyebrow,
+    ProfilePageTitle,
+    ProfilePageDescription,
+    ProfileSuccess,
+    ProfileErrorMessage,
+    ProfileGrid,
+    ProfileCard,
+    ProfileUserCard,
+    ProfileAvatar,
+    ProfileEditAvatarBtn,
+    ProfileCardHeader,
+    ProfileEditingBadge,
+    ProfileEditButton,
+    ProfileFormGrid,
+    ProfileField,
+    ProfileInputWrapper,
+    ProfileFormActions,
+    ProfileCancelButton,
+    ProfileSaveButton,
+} from "./Profile.styled";
+
 
 const Profile = () => {
     const { user, loading, loadUser } = useAuth();
@@ -96,17 +121,17 @@ const Profile = () => {
 
     if (loading) {
         return (
-            <div className="profile-loading">
+            <ProfileLoading>
                 Loading profile...
-            </div>
+            </ProfileLoading>
         );
     }
 
     if (!user) {
         return (
-            <div className="profile-error">
+            <ProfileError>
                 Unable to load profile.
-            </div>
+            </ProfileError>
         );
     }
 
@@ -119,57 +144,57 @@ const Profile = () => {
         user.username;
 
     return (
-        <div className="profile-page">
+        <ProfilePage>
 
             {/* HEADER */}
 
-            <div className="profile-page-header">
+            <ProfilePageHeader>
 
                 <div>
-                    <span className="profile-eyebrow">
+                    <ProfileEyebrow>
                         Account
-                    </span>
+                    </ProfileEyebrow>
 
-                    <h1 className="profile-page-title">
+                    <ProfilePageTitle>
                         My Profile
-                    </h1>
+                    </ProfilePageTitle>
 
-                    <p className="profile-page-description">
+                    <ProfilePageDescription>
                         Manage your personal information and account details.
-                    </p>
+                    </ProfilePageDescription>
                 </div>
 
-            </div>
+            </ProfilePageHeader>
 
             {/* SUCCESS */}
 
             {success && (
-                <div className="profile-success">
+                <ProfileSuccess>
                     <CheckIcon style={{ width: "16px", height: "16px", flexShrink: 0 }} />
                     <span>{success}</span>
-                </div>
+                </ProfileSuccess>
             )}
 
             {/* ERROR */}
 
             {error && (
-                <div className="profile-error-message">
+                <ProfileErrorMessage>
                     <XMarkIcon style={{ width: "16px", height: "16px", flexShrink: 0 }} />
                     <span>{error}</span>
-                </div>
+                </ProfileErrorMessage>
             )}
 
-            <div className="profile-grid">
+            <ProfileGrid>
 
                 {/* USER CARD */}
 
-                <div className="profile-card profile-user-card">
+                <ProfileUserCard>
 
-                    <div className="profile-avatar">
+                    <ProfileAvatar>
                         {initials || (
                             <UserCircleIcon />
                         )}
-                    </div>
+                    </ProfileAvatar>
 
                     <h2>
                         {fullName}
@@ -185,23 +210,22 @@ const Profile = () => {
                     </div>
 
                     {!editing && (
-                        <button
+                        <ProfileEditAvatarBtn
                             type="button"
                             onClick={handleEdit}
-                            className="profile-edit-avatar-btn"
                         >
                             <PencilSquareIcon />
                             <span>Edit Profile</span>
-                        </button>
+                        </ProfileEditAvatarBtn>
                     )}
 
-                </div>
+                </ProfileUserCard>
 
                 {/* INFORMATION CARD */}
 
-                <div className="profile-card">
+                <ProfileCard>
 
-                    <div className="profile-card-header">
+                    <ProfileCardHeader>
 
                         <div>
                             <h2>
@@ -216,36 +240,35 @@ const Profile = () => {
                         </div>
 
                         {!editing ? (
-                            <button
+                            <ProfileEditButton
                                 type="button"
                                 onClick={handleEdit}
-                                className="profile-edit-button"
                             >
                                 <PencilSquareIcon />
                                 <span>Edit Profile</span>
-                            </button>
+                            </ProfileEditButton>
                         ) : (
-                            <span className="profile-editing-badge">
+                            <ProfileEditingBadge>
                                 <PencilSquareIcon style={{ width: "16px", height: "16px" }} />
                                 Editing Mode
-                            </span>
+                            </ProfileEditingBadge>
                         )}
 
-                    </div>
+                    </ProfileCardHeader>
 
                     <form id="profile-form" onSubmit={handleSubmit}>
 
-                        <div className="profile-form-grid">
+                        <ProfileFormGrid>
 
                             {/* Username */}
 
-                            <div className="profile-field">
+                            <ProfileField>
 
                                 <label>
                                     Username
                                 </label>
 
-                                <div className="profile-input-wrapper">
+                                <ProfileInputWrapper>
 
                                     <UserCircleIcon />
 
@@ -256,19 +279,19 @@ const Profile = () => {
                                         disabled={!editing}
                                     />
 
-                                </div>
+                                </ProfileInputWrapper>
 
-                            </div>
+                            </ProfileField>
 
                             {/* Email */}
 
-                            <div className="profile-field">
+                            <ProfileField>
 
                                 <label>
                                     Email
                                 </label>
 
-                                <div className="profile-input-wrapper">
+                                <ProfileInputWrapper>
 
                                     <EnvelopeIcon />
 
@@ -280,13 +303,13 @@ const Profile = () => {
                                         disabled={!editing}
                                     />
 
-                                </div>
+                                </ProfileInputWrapper>
 
-                            </div>
+                            </ProfileField>
 
                             {/* First Name */}
 
-                            <div className="profile-field">
+                            <ProfileField>
 
                                 <label>
                                     First Name
@@ -299,11 +322,11 @@ const Profile = () => {
                                     disabled={!editing}
                                 />
 
-                            </div>
+                            </ProfileField>
 
                             {/* Last Name */}
 
-                            <div className="profile-field">
+                            <ProfileField>
 
                                 <label>
                                     Last Name
@@ -316,28 +339,26 @@ const Profile = () => {
                                     disabled={!editing}
                                 />
 
-                            </div>
+                            </ProfileField>
 
-                        </div>
+                        </ProfileFormGrid>
 
                         {/* SAVE / CANCEL ACTIONS */}
 
                         {editing && (
-                            <div className="profile-form-actions">
+                            <ProfileFormActions>
 
-                                <button
+                                <ProfileCancelButton
                                     type="button"
                                     onClick={handleCancel}
-                                    className="profile-cancel-button"
                                     disabled={saving}
                                 >
                                     <XMarkIcon />
                                     Cancel
-                                </button>
+                                </ProfileCancelButton>
 
-                                <button
+                                <ProfileSaveButton
                                     type="submit"
-                                    className="profile-save-button"
                                     disabled={saving}
                                 >
                                     <CheckIcon />
@@ -345,18 +366,18 @@ const Profile = () => {
                                     {saving
                                         ? "Saving..."
                                         : "Save Changes"}
-                                </button>
+                                </ProfileSaveButton>
 
-                            </div>
+                            </ProfileFormActions>
                         )}
 
                     </form>
 
-                </div>
+                </ProfileCard>
 
-            </div>
+            </ProfileGrid>
 
-        </div>
+        </ProfilePage>
     );
 };
 

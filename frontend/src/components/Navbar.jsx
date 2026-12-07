@@ -1,22 +1,28 @@
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import {
     ShoppingBagIcon,
     MagnifyingGlassIcon,
     ChatBubbleLeftRightIcon,
     UserCircleIcon,
-    SunIcon,
-    MoonIcon,
 } from "@heroicons/react/24/outline";
 
 import useAuth from "../hooks/useAuth";
-import { useTheme } from "../context/ThemeContext";
 
-import "../styles/navbar.css";
+import {
+    NavbarHeader,
+    NavbarInner,
+    NavbarBrand,
+    NavbarLogo,
+    NavbarLinks,
+    NavbarNavLink,
+    NavbarIconLink,
+    NavbarActions,
+} from "./Navbar.styled";
+
 
 const Navbar = () => {
     const { authenticated, logout } = useAuth();
-    const { theme, toggleTheme } = useTheme();
     const navigate = useNavigate();
 
     const handleLogout = async () => {
@@ -28,99 +34,52 @@ const Navbar = () => {
     };
 
     return (
-        <header className="navbar">
+        <NavbarHeader>
 
-            <div className="container navbar-inner">
+            <NavbarInner>
 
                 {/* Logo */}
-                <Link
+                <NavbarBrand
                     to="/"
-                    className="navbar-brand"
                 >
-                    <span className="navbar-logo">
+                    <NavbarLogo>
                         <ShoppingBagIcon />
-                    </span>
+                    </NavbarLogo>
 
                     <span>
                         Marketplace
                     </span>
-                </Link>
+                </NavbarBrand>
 
 
                 {/* Navigation */}
-                <nav className="navbar-links">
+                <NavbarLinks>
 
-                    <NavLink
-                        to="/"
-                        className={({ isActive }) =>
-                            `navbar-link ${
-                                isActive ? "active" : ""
-                            }`
-                        }
-                    >
+                    <NavbarNavLink to="/">
                         Home
-                    </NavLink>
+                    </NavbarNavLink>
 
-                    <NavLink
-                        to="/items"
-                        className={({ isActive }) =>
-                            `navbar-link ${
-                                isActive ? "active" : ""
-                            }`
-                        }
-                    >
+                    <NavbarNavLink to="/items">
                         Browse
-                    </NavLink>
+                    </NavbarNavLink>
 
                     {authenticated && (
                         <>
-                            <NavLink
-                                to="/dashboard"
-                                className={({ isActive }) =>
-                                    `navbar-link ${
-                                        isActive ? "active" : ""
-                                    }`
-                                }
-                            >
+                            <NavbarNavLink to="/dashboard">
                                 Dashboard
-                            </NavLink>
+                            </NavbarNavLink>
 
-                            <NavLink
-                                to="/conversations"
-                                className={({ isActive }) =>
-                                    `navbar-link ${
-                                        isActive ? "active" : ""
-                                    }`
-                                }
-                            >
+                            <NavbarNavLink to="/conversations">
                                 Messages
-                            </NavLink>
+                            </NavbarNavLink>
                         </>
                     )}
 
-                </nav>
+                </NavbarLinks>
 
 
                 {/* Right Actions */}
-                <div className="navbar-actions">
-
-                    {/* Dark/Light Mode Toggle */}
-                    <button
-                        type="button"
-                        className="theme-toggle-btn"
-                        onClick={toggleTheme}
-                        title={
-                            theme === "dark"
-                                ? "Switch to Light Mode"
-                                : "Switch to Dark Mode"
-                        }
-                    >
-                        {theme === "dark" ? (
-                            <SunIcon style={{ width: 20, height: 20 }} />
-                        ) : (
-                            <MoonIcon style={{ width: 20, height: 20 }} />
-                        )}
-                    </button>
+                <NavbarActions>
 
                     {!authenticated ? (
 
@@ -144,9 +103,8 @@ const Navbar = () => {
 
                         <>
                             {/* Search */}
-                            <Link
+                            <NavbarIconLink
                                 to="/items"
-                                className="navbar-link"
                                 title="Search"
                             >
                                 <MagnifyingGlassIcon
@@ -155,13 +113,12 @@ const Navbar = () => {
                                         height: 19,
                                     }}
                                 />
-                            </Link>
+                            </NavbarIconLink>
 
 
                             {/* Messages */}
-                            <Link
+                            <NavbarIconLink
                                 to="/conversations"
-                                className="navbar-link"
                                 title="Messages"
                             >
                                 <ChatBubbleLeftRightIcon
@@ -170,13 +127,12 @@ const Navbar = () => {
                                         height: 19,
                                     }}
                                 />
-                            </Link>
+                            </NavbarIconLink>
 
 
                             {/* Profile */}
-                            <Link
+                            <NavbarIconLink
                                 to="/profile"
-                                className="navbar-link"
                                 title="Profile"
                             >
                                 <UserCircleIcon
@@ -185,7 +141,7 @@ const Navbar = () => {
                                         height: 21,
                                     }}
                                 />
-                            </Link>
+                            </NavbarIconLink>
 
 
                             {/* Logout */}
@@ -200,11 +156,11 @@ const Navbar = () => {
 
                     )}
 
-                </div>
+                </NavbarActions>
 
-            </div>
+            </NavbarInner>
 
-        </header>
+        </NavbarHeader>
     );
 };
 

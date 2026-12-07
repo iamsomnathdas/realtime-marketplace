@@ -14,6 +14,7 @@ import Search from "../pages/Search";
 import ItemDetails from "../pages/ItemDetails";
 import Dashboard from "../pages/Dashboard";
 import MyItems from "../pages/MyItems";
+import Watchlist from "../pages/Watchlist";
 import CreateItem from "../pages/CreateItem";
 import EditItem from "../pages/EditItem";
 import Profile from "../pages/Profile";
@@ -70,6 +71,11 @@ const AppRoutes = () => {
                     <Route
                         path="/dashboard/items"
                         element={<MyItems />}
+                    />
+
+                    <Route
+                        path="/dashboard/watchlist"
+                        element={<Watchlist />}
                     />
 
                     <Route

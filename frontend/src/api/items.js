@@ -29,3 +29,13 @@ export const deleteItem = (id) => {
 export const getCategories = () => {
     return api.get("items/categories/");
 };
+
+// Get the current user's watchlist
+export const getWatchlist = () => {
+    return api.get("items/watchlist/");
+};
+
+// Toggle watch status for an item
+export const toggleWatchlist = (id) => {
+    return api.post(`items/${id}/watchlist/`);
+};

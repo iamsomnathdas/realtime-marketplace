@@ -3,19 +3,17 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 
 import App from "./App";
+import GlobalStyle from "./styles/GlobalStyle";
 import { AuthProvider } from "./context/AuthContext";
-import { ThemeProvider } from "./context/ThemeContext";
 
-import "./styles/global.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
     <React.StrictMode>
+        <GlobalStyle />
         <BrowserRouter>
-            <ThemeProvider>
-                <AuthProvider>
-                    <App />
-                </AuthProvider>
-            </ThemeProvider>
+            <AuthProvider>
+                <App />
+            </AuthProvider>
         </BrowserRouter>
     </React.StrictMode>
 );

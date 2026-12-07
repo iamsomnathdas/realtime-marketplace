@@ -1,15 +1,21 @@
-import { Link } from "react-router-dom";
-import "../styles/not-found.css";
+import {
+    NotFoundPage,
+    NotFoundContent,
+    NotFoundCode,
+    NotFoundActions,
+    NotFoundPrimary,
+    NotFoundSecondary,
+} from "./NotFound.styled";
 
 const NotFound = () => {
     return (
-        <div className="not-found-page">
+        <NotFoundPage>
 
-            <div className="not-found-content">
+            <NotFoundContent>
 
-                <div className="not-found-code">
+                <NotFoundCode>
                     404
-                </div>
+                </NotFoundCode>
 
                 <h1>
                     Page not found
@@ -20,27 +26,25 @@ const NotFound = () => {
                     or may have been moved.
                 </p>
 
-                <div className="not-found-actions">
+                <NotFoundActions>
 
-                    <Link
+                    <NotFoundPrimary
                         to="/"
-                        className="not-found-primary"
                     >
                         Go Home
-                    </Link>
+                    </NotFoundPrimary>
 
-                    <Link
+                    <NotFoundSecondary
                         to="/items"
-                        className="not-found-secondary"
                     >
                         Browse Items
-                    </Link>
+                    </NotFoundSecondary>
 
-                </div>
+                </NotFoundActions>
 
-            </div>
+            </NotFoundContent>
 
-        </div>
+        </NotFoundPage>
     );
 };
 

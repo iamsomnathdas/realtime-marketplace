@@ -5,6 +5,7 @@ from rest_framework.views import APIView
 
 from .serializers import SignupSerializer, ProfileSerializer
 
+from rest_framework_simplejwt.exceptions import TokenError
 from rest_framework_simplejwt.tokens import RefreshToken
 
 
@@ -12,7 +13,25 @@ class LogoutView(APIView):
     permission_classes = [IsAuthenticated]
 
     def post(self, request):
-        print("Authorization:", request.headers.get("Authorization"))
+        refresh_token = (
+            request.data.get("refresh")
+            or request.data.get("refresh_token")
+        )
+
+        if not refresh_token:
+            return Response(
+                {"detail": "A refresh token is required to log out."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        try:
+            token = RefreshToken(refresh_token)
+            token.blacklist()
+        except (TokenError, Exception):
+            return Response(
+                {"detail": "Invalid or expired refresh token."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
 
         return Response({"ok": True})
 

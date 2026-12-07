@@ -1,14 +1,23 @@
-import { NavLink } from "react-router-dom";
-
 import {
     HomeIcon,
     ShoppingBagIcon,
     PlusCircleIcon,
     ChatBubbleLeftRightIcon,
     UserCircleIcon,
+    HeartIcon,
 } from "@heroicons/react/24/outline";
 
-import "../styles/sidebar.css";
+import {
+    Sidebar as SidebarContainer,
+    SidebarHeader,
+    SidebarTitle,
+    SidebarSubtitle,
+    SidebarNav,
+    SidebarLink,
+    SidebarIcon,
+    SidebarLinkText,
+} from "./Sidebar.styled";
+
 
 const Sidebar = () => {
     const navigation = [
@@ -22,6 +31,11 @@ const Sidebar = () => {
             name: "My Items",
             path: "/dashboard/items",
             icon: ShoppingBagIcon,
+        },
+        {
+            name: "Watchlist",
+            path: "/dashboard/watchlist",
+            icon: HeartIcon,
         },
         {
             name: "Add Item",
@@ -41,48 +55,43 @@ const Sidebar = () => {
     ];
 
     return (
-        <aside className="sidebar">
+        <SidebarContainer>
 
             {/* Sidebar Header */}
-            <div className="sidebar-header">
-                <h2 className="sidebar-title">
+            <SidebarHeader>
+                <SidebarTitle>
                     Dashboard
-                </h2>
+                </SidebarTitle>
 
-                <p className="sidebar-subtitle">
+                <SidebarSubtitle>
                     Manage your marketplace
-                </p>
-            </div>
+                </SidebarSubtitle>
+            </SidebarHeader>
 
             {/* Navigation */}
-            <nav className="sidebar-nav">
+            <SidebarNav>
 
                 {navigation.map((item) => {
                     const Icon = item.icon;
 
                     return (
-                        <NavLink
+                        <SidebarLink
                             key={item.path}
                             to={item.path}
                             end={item.end}
-                            className={({ isActive }) =>
-                                `sidebar-link ${
-                                    isActive ? "active" : ""
-                                }`
-                            }
                         >
-                            <Icon className="sidebar-icon" />
+                            <SidebarIcon as={Icon} />
 
-                            <span className="sidebar-link-text">
+                            <SidebarLinkText>
                                 {item.name}
-                            </span>
-                        </NavLink>
+                            </SidebarLinkText>
+                        </SidebarLink>
                     );
                 })}
 
-            </nav>
+            </SidebarNav>
 
-        </aside>
+        </SidebarContainer>
     );
 };
 

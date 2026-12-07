@@ -1,32 +1,40 @@
 import { Link } from "react-router-dom";
 
-import "../styles/footer.css";
+import {
+    Footer as FooterRoot,
+    FooterInner,
+    FooterBrand,
+    FooterDescription,
+    FooterTitle,
+    FooterLinks,
+    FooterBottom,
+} from "./Footer.styled";
 
 const Footer = () => {
     return (
-        <footer className="footer">
+        <FooterRoot>
 
-            <div className="container footer-inner">
+            <FooterInner>
 
                 <div>
-                    <div className="footer-brand">
+                    <FooterBrand>
                         Marketplace
-                    </div>
+                    </FooterBrand>
 
-                    <p className="footer-description">
+                    <FooterDescription>
                         A modern online marketplace where
                         buyers and sellers can connect,
                         discover products, and communicate
                         in real time.
-                    </p>
+                    </FooterDescription>
                 </div>
 
                 <div>
-                    <div className="footer-title">
+                    <FooterTitle>
                         Marketplace
-                    </div>
+                    </FooterTitle>
 
-                    <div className="footer-links">
+                    <FooterLinks>
                         <Link to="/items">
                             Browse Items
                         </Link>
@@ -34,15 +42,15 @@ const Footer = () => {
                         <Link to="/items">
                             Search
                         </Link>
-                    </div>
+                    </FooterLinks>
                 </div>
 
                 <div>
-                    <div className="footer-title">
+                    <FooterTitle>
                         Account
-                    </div>
+                    </FooterTitle>
 
-                    <div className="footer-links">
+                    <FooterLinks>
                         <Link to="/login">
                             Login
                         </Link>
@@ -50,17 +58,17 @@ const Footer = () => {
                         <Link to="/signup">
                             Create Account
                         </Link>
-                    </div>
+                    </FooterLinks>
                 </div>
 
-            </div>
+            </FooterInner>
 
-            <div className="container footer-bottom">
+            <FooterBottom>
                 © {new Date().getFullYear()} Online
                 Marketplace. All rights reserved.
-            </div>
+            </FooterBottom>
 
-        </footer>
+        </FooterRoot>
     );
 };
 

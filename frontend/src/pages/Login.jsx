@@ -9,7 +9,26 @@ import {
 
 import useAuth from "../hooks/useAuth";
 
-import "../styles/auth.css";
+import {
+    AuthPage,
+    AuthContainer,
+    AuthBrand,
+    AuthBrandBadge,
+    AuthBrandFeatures,
+    AuthBrandFeature,
+    AuthFeatureDot,
+    AuthCard,
+    AuthCardHeader,
+    AuthError,
+    AuthForm,
+    FormGroup,
+    FormLabelRow,
+    InputWrapper,
+    InputIcon,
+    AuthSubmit,
+    AuthSpinner,
+    AuthFooter,
+} from "./Auth.styled";
 
 const Login = () => {
     const navigate = useNavigate();
@@ -74,19 +93,19 @@ const Login = () => {
     };
 
     return (
-        <div className="auth-page">
+        <AuthPage>
 
-            <div className="auth-container">
+            <AuthContainer>
 
                 {/* =========================
                     Left / Branding
                 ========================= */}
 
-                <div className="auth-brand">
+                <AuthBrand>
 
-                    <div className="auth-brand-badge">
+                    <AuthBrandBadge>
                         Marketplace
-                    </div>
+                    </AuthBrandBadge>
 
                     <h1>
                         Welcome
@@ -100,35 +119,35 @@ const Login = () => {
                         and continue exploring the marketplace.
                     </p>
 
-                    <div className="auth-brand-features">
+                    <AuthBrandFeatures>
 
-                        <div className="auth-brand-feature">
-                            <span className="auth-feature-dot" />
+                        <AuthBrandFeature>
+                            <AuthFeatureDot />
                             Discover products
-                        </div>
+                        </AuthBrandFeature>
 
-                        <div className="auth-brand-feature">
-                            <span className="auth-feature-dot" />
+                        <AuthBrandFeature>
+                            <AuthFeatureDot />
                             Real-time conversations
-                        </div>
+                        </AuthBrandFeature>
 
-                        <div className="auth-brand-feature">
-                            <span className="auth-feature-dot" />
+                        <AuthBrandFeature>
+                            <AuthFeatureDot />
                             Manage your listings
-                        </div>
+                        </AuthBrandFeature>
 
-                    </div>
+                    </AuthBrandFeatures>
 
-                </div>
+                </AuthBrand>
 
 
                 {/* =========================
                     Login Card
                 ========================= */}
 
-                <div className="auth-card">
+                <AuthCard>
 
-                    <div className="auth-card-header">
+                    <AuthCardHeader>
 
                         <h2>
                             Sign in
@@ -138,34 +157,33 @@ const Login = () => {
                             Enter your account details below.
                         </p>
 
-                    </div>
+                    </AuthCardHeader>
 
 
                     {/* Error */}
 
                     {error && (
-                        <div className="auth-error">
+                        <AuthError>
                             {error}
-                        </div>
+                        </AuthError>
                     )}
 
 
-                    <form
-                        className="auth-form"
+                    <AuthForm
                         onSubmit={handleSubmit}
                     >
 
                         {/* Username */}
 
-                        <div className="form-group">
+                        <FormGroup>
 
                             <label htmlFor="username">
                                 Username
                             </label>
 
-                            <div className="input-wrapper">
+                            <InputWrapper>
 
-                                <UserIcon className="input-icon" />
+                                <InputIcon as={UserIcon} />
 
                                 <input
                                     id="username"
@@ -178,26 +196,26 @@ const Login = () => {
                                     disabled={loading}
                                 />
 
-                            </div>
+                            </InputWrapper>
 
-                        </div>
+                        </FormGroup>
 
 
                         {/* Password */}
 
-                        <div className="form-group">
+                        <FormGroup>
 
-                            <div className="form-label-row">
+                            <FormLabelRow>
 
                                 <label htmlFor="password">
                                     Password
                                 </label>
 
-                            </div>
+                            </FormLabelRow>
 
-                            <div className="input-wrapper">
+                            <InputWrapper>
 
-                                <LockClosedIcon className="input-icon" />
+                                <InputIcon as={LockClosedIcon} />
 
                                 <input
                                     id="password"
@@ -210,22 +228,21 @@ const Login = () => {
                                     disabled={loading}
                                 />
 
-                            </div>
+                            </InputWrapper>
 
-                        </div>
+                        </FormGroup>
 
 
                         {/* Submit */}
 
-                        <button
+                        <AuthSubmit
                             type="submit"
-                            className="auth-submit"
                             disabled={loading}
                         >
 
                             {loading ? (
                                 <>
-                                    <span className="auth-spinner" />
+                                    <AuthSpinner />
                                     Signing in...
                                 </>
                             ) : (
@@ -235,14 +252,14 @@ const Login = () => {
                                 </>
                             )}
 
-                        </button>
+                        </AuthSubmit>
 
-                    </form>
+                    </AuthForm>
 
 
                     {/* Signup */}
 
-                    <div className="auth-footer">
+                    <AuthFooter>
 
                         <span>
                             Don't have an account?
@@ -252,13 +269,13 @@ const Login = () => {
                             Create an account
                         </Link>
 
-                    </div>
+                    </AuthFooter>
 
-                </div>
+                </AuthCard>
 
-            </div>
+            </AuthContainer>
 
-        </div>
+        </AuthPage>
     );
 };
 

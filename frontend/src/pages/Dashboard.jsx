@@ -9,7 +9,6 @@ import {
     CurrencyRupeeIcon,
     PlusIcon,
     ArrowRightIcon,
-    BellIcon,
     CubeIcon,
     UserCircleIcon,
 } from "@heroicons/react/24/outline";
@@ -17,16 +16,54 @@ import {
 import { getDashboard } from "../api/dashboard";
 import Loading from "../components/Loading";
 
-import "../styles/dashboard.css";
+import {
+    DashboardPage,
+    DashboardHeader,
+    DashboardEyebrow,
+    DashboardAddButton,
+    DashboardStats,
+    StatCard as StatCardStyled,
+    StatCardTop,
+    StatIcon,
+    StatBadge,
+    StatValue,
+    StatLabel,
+    StatDescription,
+    DashboardContent,
+    DashboardBottom,
+    DashboardPanel,
+    PanelHeader,
+    PanelLabel,
+    PanelLink,
+    ConversationList,
+    ConversationRow as ConversationRowStyled,
+    ConversationAvatar,
+    ConversationInfo,
+    ConversationTop,
+    UnreadBadge,
+    ConversationArrow,
+    RecentItems,
+    RecentItem as RecentItemStyled,
+    RecentItemImage,
+    RecentItemInfo,
+    RecentItemPrice,
+    ProfileSummary,
+    ProfileAvatar,
+    ProfileDetails,
+    ProfileActions,
+    DashboardEmpty,
+    EmptyIcon,
+    EmptyAction,
+    DashboardError,
+    DashboardErrorIcon,
+    DashboardRetry,
+} from "./Dashboard.styled";
+
 
 const Dashboard = () => {
     const [dashboard, setDashboard] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-
-    useEffect(() => {
-        loadDashboard();
-    }, []);
 
     const loadDashboard = async () => {
         try {
@@ -47,16 +84,20 @@ const Dashboard = () => {
         }
     };
 
+    useEffect(() => {
+        loadDashboard();
+    }, []);
+
     if (loading) {
         return <Loading />;
     }
 
     if (error) {
         return (
-            <div className="dashboard-error">
-                <div className="dashboard-error-icon">
+            <DashboardError>
+                <DashboardErrorIcon>
                     !
-                </div>
+                </DashboardErrorIcon>
 
                 <h2>
                     Something went wrong
@@ -66,13 +107,12 @@ const Dashboard = () => {
                     {error}
                 </p>
 
-                <button
+                <DashboardRetry
                     onClick={loadDashboard}
-                    className="dashboard-retry"
                 >
                     Try again
-                </button>
-            </div>
+                </DashboardRetry>
+            </DashboardError>
         );
     }
 
@@ -96,19 +136,19 @@ const Dashboard = () => {
         null;
 
     return (
-        <div className="dashboard-page">
+        <DashboardPage>
 
             {/* --------------------------------
                 Header
             -------------------------------- */}
 
-            <div className="dashboard-header">
+            <DashboardHeader>
 
                 <div>
-                    <div className="dashboard-eyebrow">
+                    <DashboardEyebrow>
                         <span />
                         Overview
-                    </div>
+                    </DashboardEyebrow>
 
                     <h1>
                         Welcome back
@@ -123,21 +163,20 @@ const Dashboard = () => {
                     </p>
                 </div>
 
-                <Link
+                <DashboardAddButton
                     to="/dashboard/items/create"
-                    className="dashboard-add-button"
                 >
                     <PlusIcon />
                     Add item
-                </Link>
+                </DashboardAddButton>
 
-            </div>
+            </DashboardHeader>
 
             {/* --------------------------------
                 Statistics
             -------------------------------- */}
 
-            <section className="dashboard-stats">
+            <DashboardStats>
 
                 <StatCard
                     icon={<ChatBubbleLeftRightIcon />}
@@ -194,41 +233,40 @@ const Dashboard = () => {
                     wide
                 />
 
-            </section>
+            </DashboardStats>
 
             {/* --------------------------------
                 Main Grid
             -------------------------------- */}
 
-            <div className="dashboard-content">
+            <DashboardContent>
 
                 {/* Recent Conversations */}
 
-                <section className="dashboard-panel">
+                <DashboardPanel>
 
-                    <div className="panel-header">
+                    <PanelHeader>
 
                         <div>
-                            <span className="panel-label">
+                            <PanelLabel>
                                 Messages
-                            </span>
+                            </PanelLabel>
 
                             <h2>
                                 Recent conversations
                             </h2>
                         </div>
 
-                        <Link
+                        <PanelLink
                             to="/conversations"
-                            className="panel-link"
                         >
                             View all
                             <ArrowRightIcon />
-                        </Link>
+                        </PanelLink>
 
-                    </div>
+                    </PanelHeader>
 
-                    <div className="conversation-list">
+                    <ConversationList>
 
                         {conversations.length > 0 ? (
                             conversations.map(
@@ -256,37 +294,36 @@ const Dashboard = () => {
                             />
                         )}
 
-                    </div>
+                    </ConversationList>
 
-                </section>
+                </DashboardPanel>
 
                 {/* Recently Added */}
 
-                <section className="dashboard-panel">
+                <DashboardPanel>
 
-                    <div className="panel-header">
+                    <PanelHeader>
 
                         <div>
-                            <span className="panel-label">
+                            <PanelLabel>
                                 Inventory
-                            </span>
+                            </PanelLabel>
 
                             <h2>
                                 Recently added
                             </h2>
                         </div>
 
-                        <Link
+                        <PanelLink
                             to="/dashboard/items"
-                            className="panel-link"
                         >
                             View all
                             <ArrowRightIcon />
-                        </Link>
+                        </PanelLink>
 
-                    </div>
+                    </PanelHeader>
 
-                    <div className="recent-items">
+                    <RecentItems>
 
                         {items.length > 0 ? (
                             items.map((item) => (
@@ -308,55 +345,54 @@ const Dashboard = () => {
                             />
                         )}
 
-                    </div>
+                    </RecentItems>
 
-                </section>
+                </DashboardPanel>
 
-            </div>
+            </DashboardContent>
 
             {/* --------------------------------
                 Bottom Grid
             -------------------------------- */}
 
-            <div className="dashboard-bottom">
+            <DashboardBottom>
 
                 {/* Profile */}
 
-                <section className="dashboard-panel profile-panel">
+                <DashboardPanel className="profile-panel">
 
-                    <div className="panel-header">
+                    <PanelHeader>
 
                         <div>
-                            <span className="panel-label">
+                            <PanelLabel>
                                 Account
-                            </span>
+                            </PanelLabel>
 
                             <h2>
                                 Profile
                             </h2>
                         </div>
 
-                        <Link
+                        <PanelLink
                             to="/profile"
-                            className="panel-link"
                         >
                             Edit
                             <ArrowRightIcon />
-                        </Link>
+                        </PanelLink>
 
-                    </div>
+                    </PanelHeader>
 
-                    <div className="profile-summary">
+                    <ProfileSummary>
 
-                        <div className="profile-avatar">
+                        <ProfileAvatar>
                             {profile?.username
                                 ?.charAt(0)
                                 ?.toUpperCase() || (
                                     <UserCircleIcon />
                                 )}
-                        </div>
+                        </ProfileAvatar>
 
-                        <div className="profile-details">
+                        <ProfileDetails>
 
                             <h3>
                                 {profile?.username ||
@@ -368,11 +404,11 @@ const Dashboard = () => {
                                     "Manage your profile information"}
                             </p>
 
-                        </div>
+                        </ProfileDetails>
 
-                    </div>
+                    </ProfileSummary>
 
-                    <div className="profile-actions">
+                    <ProfileActions>
 
                         <Link to="/profile">
                             View profile
@@ -382,13 +418,13 @@ const Dashboard = () => {
                             Create listing
                         </Link>
 
-                    </div>
+                    </ProfileActions>
 
-                </section>
+                </DashboardPanel>
 
-            </div>
+            </DashboardBottom>
 
-        </div>
+        </DashboardPage>
     );
 };
 
@@ -397,7 +433,7 @@ const Dashboard = () => {
    STAT CARD
 ============================================ */
 
-const StatCard = ({
+const StatCardInner = ({
     icon,
     label,
     value,
@@ -406,47 +442,49 @@ const StatCard = ({
     wide = false,
 }) => {
     return (
-        <div
-            className={`stat-card ${accent ? "stat-card-accent" : ""
-                } ${wide ? "stat-card-wide" : ""}`}
+        <StatCardStyled
+            $accent={accent}
+            $wide={wide}
         >
 
-            <div className="stat-card-top">
+            <StatCardTop>
 
-                <div className="stat-icon">
+                <StatIcon $accent={accent}>
                     {icon}
-                </div>
+                </StatIcon>
 
                 {accent && (
-                    <span className="stat-badge">
+                    <StatBadge>
                         New
-                    </span>
+                    </StatBadge>
                 )}
 
-            </div>
+            </StatCardTop>
 
-            <div className="stat-value">
+            <StatValue>
                 {value}
-            </div>
+            </StatValue>
 
-            <div className="stat-label">
+            <StatLabel>
                 {label}
-            </div>
+            </StatLabel>
 
-            <div className="stat-description">
+            <StatDescription>
                 {description}
-            </div>
+            </StatDescription>
 
-        </div>
+        </StatCardStyled>
     );
 };
+
+const StatCard = StatCardInner;
 
 
 /* ============================================
    CONVERSATION ROW
 ============================================ */
 
-const ConversationRow = ({
+const ConversationRowInner = ({
     conversation,
 }) => {
     const item =
@@ -466,32 +504,31 @@ const ConversationRow = ({
         0;
 
     return (
-        <Link
+        <ConversationRowStyled
             to={`/conversations/${conversation.id}`}
-            className="conversation-row"
         >
 
-            <div className="conversation-avatar">
+            <ConversationAvatar>
                 {String(name)
                     .charAt(0)
                     .toUpperCase()}
-            </div>
+            </ConversationAvatar>
 
-            <div className="conversation-info">
+            <ConversationInfo>
 
-                <div className="conversation-top">
+                <ConversationTop>
 
                     <strong>
                         {name}
                     </strong>
 
                     {unread > 0 && (
-                        <span className="unread-badge">
+                        <UnreadBadge>
                             {unread}
-                        </span>
+                        </UnreadBadge>
                     )}
 
-                </div>
+                </ConversationTop>
 
                 <p>
                     {conversation.last_message ||
@@ -500,20 +537,22 @@ const ConversationRow = ({
                         "Open conversation"}
                 </p>
 
-            </div>
+            </ConversationInfo>
 
-            <ArrowRightIcon className="conversation-arrow" />
+            <ConversationArrow />
 
-        </Link>
+        </ConversationRowStyled>
     );
 };
+
+const ConversationRow = ConversationRowInner;
 
 
 /* ============================================
    RECENT ITEM
 ============================================ */
 
-const RecentItem = ({ item }) => {
+const RecentItemInner = ({ item }) => {
 
     const getImageUrl = (image) => {
 
@@ -537,12 +576,11 @@ const RecentItem = ({ item }) => {
     const imageUrl = getImageUrl(item.image);
 
     return (
-        <Link
+        <RecentItemStyled
             to={`/items/${item.id}`}
-            className="recent-item"
         >
 
-            <div className="recent-item-image">
+            <RecentItemImage>
 
                 {imageUrl ? (
                     <img
@@ -562,9 +600,9 @@ const RecentItem = ({ item }) => {
                     <CubeIcon />
                 )}
 
-            </div>
+            </RecentItemImage>
 
-            <div className="recent-item-info">
+            <RecentItemInfo>
 
                 <h3>
                     {item.name ||
@@ -579,20 +617,22 @@ const RecentItem = ({ item }) => {
                         "Uncategorized"}
                 </span>
 
-            </div>
+            </RecentItemInfo>
 
-            <div className="recent-item-price">
+            <RecentItemPrice>
 
                 ₹
                 {Number(
                     item.price || 0
                 ).toLocaleString("en-IN")}
 
-            </div>
+            </RecentItemPrice>
 
-        </Link>
+        </RecentItemStyled>
     );
 };
+
+const RecentItem = RecentItemInner;
 
 
 
@@ -607,11 +647,11 @@ const EmptyState = ({
     action,
 }) => {
     return (
-        <div className="dashboard-empty">
+        <DashboardEmpty>
 
-            <div className="empty-icon">
+            <EmptyIcon>
                 {icon}
-            </div>
+            </EmptyIcon>
 
             <h3>
                 {title}
@@ -622,12 +662,12 @@ const EmptyState = ({
             </p>
 
             {action && (
-                <div className="empty-action">
+                <EmptyAction>
                     {action}
-                </div>
+                </EmptyAction>
             )}
 
-        </div>
+        </DashboardEmpty>
     );
 };
 
