@@ -303,7 +303,7 @@ Contributions are what make open source great — pull requests are welcome!
 
 ### Somnath Das
 
-[![GitHub](https://img.shields.io/badge/GitHub-buildwithsomnath-181717?logo=github)](https://github.com/buildwithsomnath)
+[![GitHub](https://img.shields.io/badge/GitHub-iamsomnathdas-181717?logo=github)](https://github.com/iamsomnathdas)
 
 ---
 
@@ -327,6 +327,6 @@ This project is licensed under the [MIT License](LICENSE).
 
 <div align="center">
 
-Made with ❤️ by [Somnath Das](https://github.com/buildwithsomnath)
+Made with ❤️ by [Somnath Das](https://github.com/iamsomnathdas)
 
 </div>
