@@ -3,8 +3,6 @@ import styled from "styled-components";
 // Styling converted 1:1 from styles/home.css.
 // Every component keeps its original class name via .attrs so the
 // global stylesheet rules and descendant selectors keep targeting them.
-// [data-theme="dark"] rules from home.css are converted to
-// `[data-theme="dark"] &` blocks inside the matching component.
 
 export const Home = styled.div.attrs({
     className: "home",
@@ -17,27 +15,14 @@ export const Hero = styled.section.attrs({
 })`
     padding: 90px 0 80px;
 
-    background:
-        radial-gradient(
-            circle at 80% 20%,
-            rgba(79, 70, 229, 0.12),
-            transparent 35%
-        ),
-        #f8fafc;
+    background: #fafafa;
+
+    border-bottom: 1px solid var(--border);
 
     @media (max-width: 600px) {
         padding: 60px 0;
     }
 
-    [data-theme="dark"] & {
-        background:
-            radial-gradient(
-                circle at 80% 20%,
-                rgba(129, 140, 248, 0.25),
-                transparent 50%
-            ),
-            #0f172a !important;
-    }
 `;
 
 export const HeroGrid = styled.div.attrs({
@@ -70,11 +55,6 @@ export const HeroBadge = styled.div.attrs({
     font-size: 13px;
     font-weight: 650;
 
-    [data-theme="dark"] & {
-        background: rgba(129, 140, 248, 0.2) !important;
-        color: #818cf8 !important;
-        border: 1px solid rgba(129, 140, 248, 0.4) !important;
-    }
 `;
 
 export const HeroBadgeDot = styled.span.attrs({
@@ -87,10 +67,6 @@ export const HeroBadgeDot = styled.span.attrs({
 
     background: var(--primary);
 
-    [data-theme="dark"] & {
-        background-color: #818cf8 !important;
-        box-shadow: 0 0 8px #818cf8 !important;
-    }
 `;
 
 export const HeroTitle = styled.h1.attrs({
@@ -114,13 +90,7 @@ export const HeroTitle = styled.h1.attrs({
         letter-spacing: -1.5px;
     }
 
-    [data-theme="dark"] & {
-        color: #ffffff !important;
-    }
 
-    [data-theme="dark"] & span {
-        color: #818cf8 !important;
-    }
 `;
 
 export const HeroDescription = styled.p.attrs({
@@ -135,9 +105,6 @@ export const HeroDescription = styled.p.attrs({
     font-size: 17px;
     line-height: 1.7;
 
-    [data-theme="dark"] & {
-        color: #94a3b8 !important;
-    }
 `;
 
 export const HeroActions = styled.div.attrs({
@@ -172,11 +139,6 @@ export const HeroCard = styled.div.attrs({
 
     box-shadow: var(--shadow-lg);
 
-    [data-theme="dark"] & {
-        background: #1e293b !important;
-        border-color: #334155 !important;
-        color: #ffffff !important;
-    }
 `;
 
 export const HeroCardHeader = styled.div.attrs({
@@ -195,9 +157,6 @@ export const HeroCardTitle = styled.div.attrs({
     font-size: 16px;
     font-weight: 700;
 
-    [data-theme="dark"] & {
-        color: #ffffff !important;
-    }
 `;
 
 export const HeroCardStatus = styled.div.attrs({
@@ -223,20 +182,9 @@ export const HeroCardStatus = styled.div.attrs({
         height: 8px;
         border-radius: 50%;
         background-color: #22c55e !important;
-        box-shadow: 0 0 6px rgba(34, 197, 94, 0.8) !important;
-        animation: status-pulse 2s infinite;
     }
 
-    [data-theme="dark"] & {
-        background: rgba(34, 197, 94, 0.18) !important;
-        color: #22c55e !important;
-        border-color: rgba(34, 197, 94, 0.4) !important;
-    }
 
-    [data-theme="dark"] & span {
-        background-color: #22c55e !important;
-        box-shadow: 0 0 10px #22c55e !important;
-    }
 
     /* Later override in home.css (kept in source order) */
     & span {
@@ -262,9 +210,6 @@ export const HeroProduct = styled.div.attrs({
         border-bottom: 0;
     }
 
-    [data-theme="dark"] & {
-        border-bottom-color: #334155 !important;
-    }
 `;
 
 export const HeroProductImage = styled.div.attrs({
@@ -296,13 +241,7 @@ export const HeroProductImage = styled.div.attrs({
         height: 22px;
     }
 
-    [data-theme="dark"] & {
-        background: #0f172a !important;
-    }
 
-    [data-theme="dark"] & svg {
-        color: #818cf8 !important;
-    }
 `;
 
 export const HeroProductInfo = styled.div.attrs({
@@ -317,9 +256,6 @@ export const HeroProductName = styled.div.attrs({
     font-size: 14px;
     font-weight: 650;
 
-    [data-theme="dark"] & {
-        color: #ffffff !important;
-    }
 `;
 
 export const HeroProductMeta = styled.div.attrs({
@@ -331,9 +267,6 @@ export const HeroProductMeta = styled.div.attrs({
 
     font-size: 12px;
 
-    [data-theme="dark"] & {
-        color: #94a3b8 !important;
-    }
 `;
 
 export const HeroProductPrice = styled.div.attrs({
@@ -342,9 +275,6 @@ export const HeroProductPrice = styled.div.attrs({
     font-size: 14px;
     font-weight: 750;
 
-    [data-theme="dark"] & {
-        color: #ffffff !important;
-    }
 `;
 
 export const Features = styled.section.attrs({
@@ -358,11 +288,6 @@ export const Features = styled.section.attrs({
         padding: 55px 0;
     }
 
-    [data-theme="dark"] & {
-        background: #1e293b !important;
-        border-color: #334155 !important;
-        color: #ffffff !important;
-    }
 `;
 
 export const SectionHeading = styled.div.attrs({
@@ -396,9 +321,6 @@ export const SectionTitle = styled.h2.attrs({
     letter-spacing: -0.8px;
     font-weight: 800;
 
-    [data-theme="dark"] & {
-        color: #ffffff !important;
-    }
 `;
 
 export const SectionDescription = styled.p.attrs({
@@ -410,9 +332,6 @@ export const SectionDescription = styled.p.attrs({
 
     line-height: 1.7;
 
-    [data-theme="dark"] & {
-        color: #94a3b8 !important;
-    }
 `;
 
 export const FeatureGrid = styled.div.attrs({
@@ -474,19 +393,8 @@ export const FeatureCard = styled.article.attrs({
         font-size: 15px;
     }
 
-    [data-theme="dark"] & {
-        background: #1e293b !important;
-        border-color: #334155 !important;
-        color: #ffffff !important;
-    }
 
-    [data-theme="dark"] & h3 {
-        color: #ffffff !important;
-    }
 
-    [data-theme="dark"] & p {
-        color: #94a3b8 !important;
-    }
 `;
 
 export const FeatureIcon = styled.div.attrs({
@@ -525,10 +433,6 @@ export const FeatureIcon = styled.div.attrs({
         height: 24px;
     }
 
-    [data-theme="dark"] & {
-        background: rgba(129, 140, 248, 0.2) !important;
-        color: #818cf8 !important;
-    }
 `;
 
 export const HomeCta = styled.section.attrs({
@@ -551,10 +455,11 @@ export const CtaBox = styled.div.attrs({
     justify-content: space-between;
     gap: 30px;
 
-    background: #111827;
-    color: white;
+    background: #ffffff;
+    color: #111827;
 
-    border-radius: 24px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
 
     & .btn-primary {
         flex-shrink: 0;
@@ -569,15 +474,7 @@ export const CtaBox = styled.div.attrs({
         padding: 32px;
     }
 
-    [data-theme="dark"] & {
-        background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%);
-        border: 1px solid #334155;
-    }
 
-    [data-theme="dark"] & {
-        background: linear-gradient(135deg, rgba(129, 140, 248, 0.2) 0%, #1e293b 100%) !important;
-        border: 1px solid rgba(129, 140, 248, 0.4) !important;
-    }
 `;
 
 export const CtaTitle = styled.h2.attrs({
@@ -596,15 +493,9 @@ export const CtaDescription = styled.p.attrs({
 
     margin-top: 9px;
 
-    color: #9ca3af;
+    color: #6b7280;
 
     line-height: 1.6;
 
-    [data-theme="dark"] & {
-        color: #cbd5e1;
-    }
 
-    [data-theme="dark"] & {
-        color: #cbd5e1 !important;
-    }
 `;
